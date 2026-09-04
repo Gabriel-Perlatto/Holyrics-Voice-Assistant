@@ -1180,7 +1180,7 @@ Objetivo:
 
 Melhorar estabilidade para uso real.
 
-Status: **Em andamento desde 3 de setembro de 2026.**
+Status: **Concluída em 3 de setembro de 2026.**
 
 Tarefas:
 
@@ -1193,10 +1193,11 @@ Tarefas:
 - [x] adicionar logs por módulo (`CommandService`, `BibleNavigationService`
   e `SettingsService` não tinham nenhum log; agora registram decisões de
   comando, navegação aplicada/rejeitada e configurações atualizadas)
-- [ ] criar página ou bloco de status do sistema (avaliado: hoje o estado
-  já aparece em badges por seção — Holyrics, Speech Provider e Status do
-  sistema/rede — em vez de um bloco único; decidir com o mantenedor se vale
-  consolidar ou se os badges por seção já são suficientes)
+- [x] criar página ou bloco de status do sistema (os três indicadores
+  antes espalhados — Holyrics, Speech Provider e Status do sistema/rede —
+  foram consolidados num único painel "Visão geral do sistema" no topo de
+  `/settings`; os painéis detalhados de Holyrics e Speech Provider
+  continuam no lugar para a configuração e os testes manuais)
 - [x] validar configurações antes de iniciar captura (já existia desde a
   Phase 7: `SpeechService.initialize()` rejeita sem modelo Vosk ou
   microfone configurados)
@@ -1222,12 +1223,6 @@ Critérios de aceite:
 - [x] logs ajudam contribuidores a debugar
 - [x] testes passam
 - [x] build passa
-
-Fora de escopo (por ora):
-
-- consolidar os três blocos de status de `/settings` em um único painel
-  (pendente de decisão do mantenedor, para não recriar o excesso de
-  informação simplificado na Phase 9)
 
 ---
 

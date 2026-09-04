@@ -27,6 +27,55 @@
         </p>
       </section>
 
+      <section class="status-panel" aria-labelledby="system-status-title">
+        <div class="status-panel__header">
+          <div>
+            <p class="eyebrow">Diagnóstico rápido</p>
+            <h2 id="system-status-title">Visão geral do sistema</h2>
+          </div>
+          <span class="status-badge" data-system-state>Carregando</span>
+        </div>
+
+        <dl class="status-list" aria-live="polite">
+          <div>
+            <dt>Holyrics</dt>
+            <dd data-overview-holyrics>Consultando...</dd>
+          </div>
+          <div>
+            <dt>Captura de voz</dt>
+            <dd data-overview-speech>Consultando...</dd>
+          </div>
+          <div>
+            <dt>Tempo real</dt>
+            <dd>
+              <span class="realtime-status" data-realtime-status>
+                Conectando
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Último evento</dt>
+            <dd data-realtime-last-event>Nenhum evento recebido</dd>
+          </div>
+          <div>
+            <dt>Endereço local</dt>
+            <dd data-system-url>Consultando...</dd>
+          </div>
+          <div>
+            <dt>IP detectado</dt>
+            <dd data-system-ip>Consultando...</dd>
+          </div>
+          <div>
+            <dt>Tempo em execução</dt>
+            <dd data-system-uptime>Consultando...</dd>
+          </div>
+        </dl>
+
+        <p class="status-message" data-system-message>
+          Verificando o servidor local.
+        </p>
+      </section>
+
       <section class="settings-panel" aria-labelledby="local-settings-title">
         <div class="settings-panel__header">
           <div>
@@ -357,47 +406,6 @@
             <dd data-projection-status>Nenhum envio realizado.</dd>
           </div>
         </dl>
-      </section>
-
-      <section class="status-panel" aria-labelledby="system-status-title">
-        <div class="status-panel__header">
-          <div>
-            <p class="eyebrow">Servidor local</p>
-            <h2 id="system-status-title">Status do sistema</h2>
-          </div>
-          <span class="status-badge" data-system-state>Carregando</span>
-        </div>
-
-        <dl class="status-list" aria-live="polite">
-          <div>
-            <dt>Tempo real</dt>
-            <dd>
-              <span class="realtime-status" data-realtime-status>
-                Conectando
-              </span>
-            </dd>
-          </div>
-          <div>
-            <dt>Último evento</dt>
-            <dd data-realtime-last-event>Nenhum evento recebido</dd>
-          </div>
-          <div>
-            <dt>Endereço local</dt>
-            <dd data-system-url>Consultando...</dd>
-          </div>
-          <div>
-            <dt>IP detectado</dt>
-            <dd data-system-ip>Consultando...</dd>
-          </div>
-          <div>
-            <dt>Tempo em execução</dt>
-            <dd data-system-uptime>Consultando...</dd>
-          </div>
-        </dl>
-
-        <p class="status-message" data-system-message>
-          Verificando o servidor local.
-        </p>
       </section>
     </main>
   </body>

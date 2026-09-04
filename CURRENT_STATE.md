@@ -6,7 +6,7 @@ Holyrics Voice Assistant
 
 ## Status Geral
 
-Fase atual: 10 (System Hardening) — em andamento
+Fase atual: 10 (System Hardening)
 
 ## Fases concluídas
 
@@ -32,9 +32,10 @@ Fase atual: 10 (System Hardening) — em andamento
 - Phase 9.11 — Fuzzy Matching de Nomes de Livros
 - Phase 9.12 — Corte Proativo de Segmento e Junção de Borda
 - Phase 9.13 — Remoção do Modo Conservador
-- Phase 10 (parcial) — System Hardening: falha silenciosa corrigida em
+- Phase 10 — System Hardening: falha silenciosa corrigida em
   `SpeechService`, logs adicionados a `CommandService`,
-  `BibleNavigationService` e `SettingsService`
+  `BibleNavigationService` e `SettingsService`, painel único de status em
+  `/settings`
 
 ## Módulos existentes
 
@@ -114,6 +115,8 @@ Fase atual: 10 (System Hardening) — em andamento
   (API key + token, via `https://api.holyrics.com.br/request/<ação>`)
 - Persistência e proteção da API key web, sem exposição em `GET /api/settings`
   ou logs
+- Painel único "Visão geral do sistema" em `/settings`, resumindo Holyrics,
+  captura de voz, tempo real e rede num só lugar
 
 ## Limitações atuais
 
@@ -148,9 +151,6 @@ Modelo Vosk português já configurado localmente.
 
 ## Próxima fase
 
-Phase 10 — System Hardening (em andamento)
+Phase 11 — Documentation for Open Source
 
-Falta decidir se vale consolidar os três blocos de status de `/settings`
-(Holyrics, Speech Provider, Status do sistema) em um único painel, ou manter
-os badges por seção como estão. Funcionalidades de louvor permanecem
-adiadas.
+Funcionalidades de louvor permanecem adiadas.

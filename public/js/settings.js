@@ -9,6 +9,31 @@
       .join(':');
   };
 
+  const syncOverview = () => {
+    const overviewHolyrics = document.querySelector(
+      '[data-overview-holyrics]',
+    );
+
+    if (overviewHolyrics) {
+      const connected = document.querySelector('[data-holyrics-connected]');
+      const authenticated = document.querySelector(
+        '[data-holyrics-authenticated]',
+      );
+      overviewHolyrics.textContent =
+        connected && authenticated
+          ? `${connected.textContent.trim()} · ${authenticated.textContent.trim()}`
+          : 'Consultando...';
+    }
+
+    const overviewSpeech = document.querySelector('[data-overview-speech]');
+
+    if (overviewSpeech) {
+      const speechState = document.querySelector('[data-speech-state]');
+      overviewSpeech.textContent =
+        speechState?.textContent.trim() ?? 'Consultando...';
+    }
+  };
+
   const getErrorMessage = async (response, fallbackMessage) => {
     try {
       const body = await response.json();
@@ -456,6 +481,7 @@
       authenticatedState.textContent = 'Não testada';
       versionState.textContent = 'Não disponível';
       permissionsState.textContent = 'Não disponíveis';
+      syncOverview();
     };
 
     const resetConnectionResult = () => {
@@ -490,6 +516,7 @@
       feedbackElement.classList.add('form-feedback--error');
     } finally {
       setBusy(false);
+      syncOverview();
     }
 
     fields.forEach((field) => {
@@ -654,6 +681,7 @@
         connectionResult.classList.add('connection-result--error');
       } finally {
         setBusy(false);
+        syncOverview();
       }
     });
   };
@@ -743,6 +771,8 @@
           `"${status.lastTranscription.text}"` +
           (status.lastTranscription.final ? '' : ' (parcial)');
       }
+
+      syncOverview();
     };
 
     const requestAction = async (action) => {
@@ -783,6 +813,7 @@
             : 'Não foi possível alterar a captura de voz.';
         feedbackElement.classList.add('connection-result--error');
         startButton.disabled = false;
+        syncOverview();
       }
     };
 
@@ -1051,6 +1082,8 @@
               : 'Desativada';
           }
         }
+
+        syncOverview();
       },
     });
   };
