@@ -26,6 +26,8 @@
     backBooks: document.querySelector('[data-back-books]'),
     backChapters: document.querySelector('[data-back-chapters]'),
     feedback: document.querySelector('[data-preacher-feedback]'),
+    screenReference: document.querySelector('[data-screen-reference]'),
+    screenText: document.querySelector('[data-screen-text]'),
     realtimeStatus: document.querySelector('[data-realtime-status]'),
   };
 
@@ -482,6 +484,26 @@
     }
   };
 
+  const showScreenText = ({ available, content }) => {
+    elements.screenText.classList.toggle('screen-text--empty', !content);
+    elements.screenReference.textContent = content
+      ? [content.reference, content.version].filter(Boolean).join(' · ')
+      : '';
+    elements.screenText.textContent = content
+      ? content.text
+      : available
+        ? 'Nenhum texto no telão.'
+        : 'Para ver o texto aqui, no Holyrics abra Ferramentas → Plugin Holyrics e clique em Iniciar servidor.';
+  };
+
+  const loadScreenText = async () => {
+    try {
+      showScreenText(await apiGet('/api/holyrics/screen-text'));
+    } catch {
+      showScreenText({ available: false, content: null });
+    }
+  };
+
   const initializeRealtime = () => {
     if (!window.RealtimeClient) {
       elements.realtimeStatus.textContent = 'Indisponível';
@@ -507,10 +529,19 @@
           'realtime-status--error',
           status === 'disconnected' || status === 'error',
         );
+
+        // Também ao reconectar, para não ficar com um texto antigo.
+        if (status === 'connected') {
+          void loadScreenText();
+        }
       },
       onEvent: (event) => {
         if (event.type === 'BIBLE_CHANGED') {
           void applyBibleChangedEvent(event);
+        }
+
+        if (event.type === 'SCREEN_TEXT_CHANGED') {
+          showScreenText(event.payload);
         }
 
         if (event.type === 'BIBLE_VERSION_CHANGED' && initialized) {
@@ -620,5 +651,6 @@
   };
 
   initializeRealtime();
+  void loadScreenText();
   void initialize();
 })();

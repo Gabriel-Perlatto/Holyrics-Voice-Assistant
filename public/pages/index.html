@@ -10,6 +10,7 @@
     <title>Holyrics Voice Assistant</title>
     <link rel="stylesheet" href="/css/base.css" />
     <script src="/js/base.js" defer></script>
+    <script src="/js/home.js" defer></script>
   </head>
   <body>
     <main class="page-shell">
@@ -49,6 +50,27 @@
           <span class="area-card__arrow" aria-hidden="true">→</span>
         </a>
       </nav>
+
+      <section class="access-panel" aria-labelledby="access-title" data-access hidden>
+        <img
+          class="access-panel__qr"
+          alt="QR Code do endereço deste sistema"
+          width="220"
+          height="220"
+          data-access-qr
+        />
+        <div class="access-panel__content">
+          <h2 id="access-title">Conectar o celular</h2>
+          <p data-access-help>
+            Na mesma rede Wi-Fi, aponte a câmera para o QR Code ou abra o link.
+          </p>
+          <code class="access-panel__url" data-access-url></code>
+          <button class="primary-button" type="button" data-access-copy>
+            Copiar link
+          </button>
+          <p class="form-feedback" role="status" data-access-feedback></p>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

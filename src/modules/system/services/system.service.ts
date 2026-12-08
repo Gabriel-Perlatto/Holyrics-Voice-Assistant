@@ -1,6 +1,10 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import type { NetworkInterfaceInfo } from 'node:os';
-import type { SystemStatus } from '../interfaces/system-status.interface';
+import { toDataURL } from 'qrcode';
+import type {
+  SystemAccess,
+  SystemStatus,
+} from '../interfaces/system-status.interface';
 import {
   NETWORK_INTERFACES_READER,
   type NetworkInterfacesReader,
@@ -49,6 +53,17 @@ export class SystemService {
 
   getLocalUrl(port = this.getPort()): string {
     return `http://${this.getLocalIp()}:${port}`;
+  }
+
+  /** Endereço para os celulares, com a imagem do QR Code gerada localmente. */
+  async getAccess(port = this.getPort()): Promise<SystemAccess> {
+    const { localUrl, networkAvailable } = this.getStatus(port);
+
+    return {
+      url: localUrl,
+      networkAvailable,
+      qrCode: await toDataURL(localUrl, { margin: 2, width: 440 }),
+    };
   }
 
   getStatus(port = this.getPort()): SystemStatus {

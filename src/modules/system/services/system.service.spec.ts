@@ -77,4 +77,18 @@ describe('SystemService', () => {
       }),
     );
   });
+
+  it('gera o QR Code do endereço da rede local', async () => {
+    const service = new SystemService(
+      jest.fn(() => ({ eth0: [networkAddress('192.168.1.20')] })),
+    );
+
+    const access = await service.getAccess(3050);
+
+    expect(access).toMatchObject({
+      url: 'http://192.168.1.20:3050',
+      networkAvailable: true,
+    });
+    expect(access.qrCode).toMatch(/^data:image\/png;base64,/);
+  });
 });

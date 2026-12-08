@@ -1285,8 +1285,8 @@ Tarefas:
 
 - [x] consultar o versículo apresentado (modo local)
 - [x] atualizar `/preacher` e o contexto de "próximo versículo"
-- [ ] mostrar o texto no celular (a API não entrega; avaliar a tela de retorno
-  do Holyrics)
+- [x] mostrar o texto no `/preacher`, lido da tela de retorno do Plugin
+  Holyrics
 
 ---
 

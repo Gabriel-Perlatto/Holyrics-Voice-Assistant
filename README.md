@@ -15,7 +15,7 @@ As **Phases 0 a 9.13** estão concluídas. Esta versão contém:
 - CSS e JavaScript base;
 - Logger padrão do NestJS;
 - detecção do endereço IPv4 local;
-- URL e QR Code de acesso exibidos no terminal;
+- URL e QR Code de acesso no terminal e na tela inicial, com botão de copiar;
 - endpoint de status do sistema;
 - status básico exibido na página de Configurações;
 - formulário para configurações locais;

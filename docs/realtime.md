@@ -103,6 +103,12 @@ havia versículo na tela).
 
 Emitido quando se muda quais versões aparecem: `{ "versionIds": ["pt_acf"] }`.
 
+### SCREEN_TEXT_CHANGED
+
+Emitido quando muda o texto do telão. `available` é `false` sem o Plugin
+Holyrics; `content` é `null` quando não há texto, ou traz `reference`, `text` e
+`version`.
+
 ### HOLYRICS_CONNECTED
 
 Emitido após teste de conexão ou autenticação bem-sucedido.

@@ -8,7 +8,8 @@ A rota `/preacher` permite selecionar manualmente:
 2. capítulo;
 3. versículo.
 
-A interface não contém texto bíblico. Na Phase 6, ela
+O quadro “No telão” mostra o texto lido do Plugin Holyrics (ver
+`docs/holyrics.md`); o projeto não armazena texto bíblico. Na Phase 6, ela
 recebe eventos locais para sincronizar seleções entre dispositivos.
 
 ## Navegação

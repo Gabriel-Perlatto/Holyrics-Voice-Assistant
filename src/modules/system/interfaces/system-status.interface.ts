@@ -8,3 +8,10 @@ export interface SystemStatus {
   uptimeSeconds: number;
   timestamp: string;
 }
+
+export interface SystemAccess {
+  url: string;
+  networkAvailable: boolean;
+  /** Imagem PNG em formato `data:`. */
+  qrCode: string;
+}

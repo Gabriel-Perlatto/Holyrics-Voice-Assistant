@@ -154,8 +154,20 @@ um versículo novo aparece, mesmo escolhido no próprio Holyrics, o `/preacher`
 passa a mostrá-lo e “próximo versículo” parte dele. O identificador tem o formato
 `LLCCCVVV` (ex.: `43003016` é João 3:16), confirmado no Holyrics 2.29.1.
 
-Limitações: o Holyrics não informa o texto nem a versão do versículo exibido
+Limitações: o API Server não informa o texto nem a versão do versículo exibido
 (`slides` vem vazio), e o modo web não é consultado.
+
+## Texto do telão no `/preacher`
+
+O API Server não entrega o texto de versículos. Ele é lido da tela de retorno do
+Plugin Holyrics (`Ferramentas → Plugin Holyrics → Iniciar servidor`), em
+`http://<host do Holyrics>:8080/stage-view/text.json`, a cada 1 segundo. Outra
+porta pode ser informada na variável `HOLYRICS_PLUGIN_PORT`.
+
+O assistente converte a resposta em texto puro e repassa aos aparelhos, que não
+precisam acessar o plugin. Nada é armazenado. Disponível somente no modo local.
+Esse endereço faz parte do plugin e não da API documentada: pode mudar em
+versões futuras. Confirmado no Holyrics 2.30.0.
 
 ## Versões da Bíblia (Phase 10.6)
 

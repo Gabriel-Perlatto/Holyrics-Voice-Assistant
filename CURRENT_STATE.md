@@ -40,7 +40,8 @@ Fase atual: 10.7 (Acompanhar o Telão)
   ainda não validada com áudio real)
 - Phase 10.6 — Versões da Bíblia vindas do Holyrics, com troca por toque ou
   voz; lista confirmada no Holyrics 2.29.1
-- Phase 10.7 — O `/preacher` acompanha o versículo que está no telão
+- Phase 10.7 — O `/preacher` acompanha o versículo que está no telão e mostra
+  o texto (requer o Plugin Holyrics ligado)
 
 ## Módulos existentes
 
@@ -54,7 +55,7 @@ Fase atual: 10.7 (Acompanhar o Telão)
 
 ## Funcionalidades prontas
 
-- QR Code de acesso local
+- QR Code de acesso local no terminal e na tela inicial (com copiar link)
 - Configurações persistidas em SQLite
 - Integração autenticada com API do Holyrics
 - Bible Module com fallback local

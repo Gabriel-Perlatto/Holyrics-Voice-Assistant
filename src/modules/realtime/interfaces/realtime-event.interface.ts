@@ -1,3 +1,4 @@
+import type { ScreenTextStatus } from '../../holyrics/interfaces/screen-text.interface';
 import type { SpeechEngine } from '../../speech/interfaces/speech.interface';
 import { RealtimeEventType } from '../enums/realtime-event-type.enum';
 import type { CommandIdentification } from '../../command/interfaces/command.interface';
@@ -81,6 +82,7 @@ export interface RealtimeEventPayloadMap {
   [RealtimeEventType.HOLYRICS_CONNECTED]: HolyricsConnectedPayload;
   [RealtimeEventType.HOLYRICS_DISCONNECTED]: HolyricsDisconnectedPayload;
   [RealtimeEventType.BIBLE_CHANGED]: BibleChangedPayload;
+  [RealtimeEventType.SCREEN_TEXT_CHANGED]: ScreenTextStatus;
   [RealtimeEventType.BIBLE_VERSION_CHANGED]: BibleVersionChangedPayload;
   [RealtimeEventType.BIBLE_VERSIONS_UPDATED]: BibleVersionsUpdatedPayload;
   [RealtimeEventType.SETTINGS_UPDATED]: SettingsUpdatedPayload;
