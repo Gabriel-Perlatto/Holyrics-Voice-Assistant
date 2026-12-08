@@ -1253,6 +1253,27 @@ Fora de escopo:
 
 ---
 
+# Phase 10.6 - Versões da Bíblia
+
+Objetivo:
+
+Listar as versões instaladas no Holyrics e permitir escolher no `/preacher` ou
+por voz.
+
+Status: **Implementada em 8 de dezembro de 2026; falta validar num Holyrics
+real.**
+
+Tarefas:
+
+- [x] consultar `GetBibleVersionsV2`, com lista padrão como reserva
+- [x] persistir a versão atual no servidor
+- [x] trocar pelo `/preacher` e por voz
+- [x] reapresentar o versículo somente se houver um na tela
+- [ ] confirmar no Holyrics da igreja a lista e a troca de versão
+- [ ] validar os comandos de versão com voz humana
+
+---
+
 # Phase 11 - Documentation for Open Source
 
 Objetivo:

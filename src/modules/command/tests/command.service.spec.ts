@@ -1,9 +1,12 @@
+import { LOCAL_BIBLE_VERSIONS } from '../../bible/data/versions';
 import type { BibleNavigationService } from '../../bible/services/bible-navigation.service';
+import type { BibleVersionService } from '../../bible/services/bible-version.service';
 import { RealtimeEventType } from '../../realtime/enums/realtime-event-type.enum';
 import type { RealtimeService } from '../../realtime/services/realtime.service';
 import type { SettingsService } from '../../settings/services/settings.service';
 import { CommandType } from '../enums/command-type.enum';
 import { PtBrCommandParser } from '../parsers/pt-br-command.parser';
+import { BibleVersionPhraseService } from '../services/bible-version-phrase.service';
 import { BookNameCorrectionService } from '../services/book-name-correction.service';
 import { CommandContextService } from '../services/command-context.service';
 import { CommandIntentGuardService } from '../services/command-intent-guard.service';
@@ -27,6 +30,11 @@ describe('CommandService', () => {
         voiceActivationWord,
       })),
     } as unknown as jest.Mocked<SettingsService>;
+    const versions = {
+      peekCatalog: jest.fn(() => ({ items: LOCAL_BIBLE_VERSIONS })),
+      use: jest.fn(),
+      change: jest.fn(async () => undefined),
+    } as unknown as jest.Mocked<BibleVersionService>;
     const parser = new PtBrCommandParser();
     const service = new CommandService(
       parser,
@@ -42,9 +50,11 @@ describe('CommandService', () => {
         new CommandRepetitionService(),
       ),
       settings,
+      versions,
+      new BibleVersionPhraseService(),
     );
 
-    return { realtime, navigation, service };
+    return { realtime, navigation, versions, service };
   };
 
   it.each([
@@ -459,5 +469,48 @@ describe('CommandService', () => {
       });
       expect(navigation.apply).toHaveBeenCalledTimes(1);
     });
+  });
+
+  it.each([
+    'versão NVI',
+    'muda a versão para NAA',
+    'troca para a ACF',
+    'vamos ler na versão ARC',
+  ])('troca apenas a versão com "%s"', async (input) => {
+    const { navigation, versions, service } = createService();
+
+    const result = await service.identify(input);
+
+    expect(result.command.type).toBe(CommandType.CHANGE_VERSION);
+    expect(versions.change).toHaveBeenCalledTimes(1);
+    expect(navigation.apply).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    'João 3:16 na NVI',
+    'joão três dezesseis na versão ene ve i',
+    'abra em João capítulo 3 versículo 16 na Nova Versão Internacional',
+  ])('aplica referência e versão juntas: "%s"', async (input) => {
+    const { navigation, versions, service } = createService();
+
+    await service.identify(input);
+
+    expect(versions.use).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'nvi' }),
+    );
+    expect(navigation.apply).toHaveBeenCalledWith(
+      expect.objectContaining({ book: 'joao', chapter: 3, verse: 16 }),
+    );
+    expect(versions.change).not.toHaveBeenCalled();
+  });
+
+  it('não troca a versão numa citação casual', async () => {
+    const { navigation, versions, service } = createService();
+
+    await service.identify('como vimos em Romanos 8 1 na NVI');
+
+    expect(versions.use).not.toHaveBeenCalled();
+    expect(versions.change).not.toHaveBeenCalled();
+    expect(navigation.apply).not.toHaveBeenCalled();
   });
 });

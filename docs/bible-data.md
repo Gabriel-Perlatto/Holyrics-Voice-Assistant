@@ -48,9 +48,9 @@ O fallback local contém:
 - nomes, abreviações e aliases `pt-BR`;
 - identificadores locais para ACF, ARC, NAA e NVI.
 
-Os identificadores de versão são metadados para preparar seleção futura. Eles
-não incluem texto, não confirmam disponibilidade no Holyrics e retornam
-`contentAvailable: false`.
+Esses identificadores formam a lista padrão, usada somente quando o Holyrics não
+informa as versões instaladas (ver `docs/holyrics.md`). Nenhuma versão inclui
+texto: todas retornam `contentAvailable: false`.
 
 ## Versificação
 
@@ -94,14 +94,13 @@ Na Phase 5, o contexto pode ser atualizado por uma seleção manual validada:
 POST /api/bible/selection
 ```
 
-O contexto continua em memória e não é persistido. A preferência de versão do
-pregador é separada e fica no navegador.
+A passagem fica somente em memória. A versão atual é persistida no SQLite pelo
+`BibleVersionService`.
 
 ## Substituição futura
 
-Uma integração futura deve manter a topologia local e obter as versões
-instaladas por `GetBibleVersionsV2`, através do `HolyricsModule`. A composição
-de fontes deve permanecer atrás da interface:
+A topologia local continua necessária. Uma nova fonte de topologia deve
+permanecer atrás da interface:
 
 ```txt
 BibleContentProvider

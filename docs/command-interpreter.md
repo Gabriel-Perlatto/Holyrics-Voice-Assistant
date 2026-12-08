@@ -523,3 +523,19 @@ O parser aceita o texto pontuado do Whisper, inclusive "1ª Coríntios" e
 intervalos como "13, 4-7" (vale o primeiro versículo). Palavras que fazem parte
 de nomes de livros não passam pela correção de palavras-chave: antes disso,
 "Salmos 3" era convertido em "Amós 3".
+
+## Troca de versão por voz (Phase 10.6)
+
+`BibleVersionPhraseService` lê o texto cru, antes das correções (que trocariam
+"NAA" por "não" e "ARA" por "para"). O nome da versão sozinho nunca basta:
+
+| Fala | Efeito |
+| --- | --- |
+| "versão NVI", "muda para a NAA" | troca a versão (`CHANGE_VERSION`) |
+| "João 3:16 na NVI" | apresenta a passagem já na NVI |
+| "como vimos em Romanos 8:1 na NVI" | ignorado (citação casual) |
+
+São aceitos a sigla, a sigla soletrada ("ene vê i"), o nome completo, apelidos
+como "corrigida fiel" ou "linguagem de hoje" (só depois de "versão", "tradução",
+"muda para" ou "troca para") e os atalhos configurados no Holyrics. "Almeida"
+sozinho é ambíguo e é ignorado. Ainda não validado com voz humana.

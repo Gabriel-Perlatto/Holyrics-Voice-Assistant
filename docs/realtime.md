@@ -73,6 +73,7 @@ Emitido pelo `BibleService` após uma seleção manual válida e, na Phase 9, pe
   "chapter": 3,
   "verse": 16,
   "version": "NVI",
+  "versionId": "pt_nvi",
   "source": "voice",
   "delivery": "holyrics",
   "deliveredToHolyrics": true
@@ -82,6 +83,21 @@ Emitido pelo `BibleService` após uma seleção manual válida e, na Phase 9, pe
 `source` é `manual` ou `voice`. `delivery` é `holyrics`, `local-only` ou
 `failed`. O evento nunca contém token, host, porta ou mensagem interna do API
 Server.
+
+### BIBLE_VERSION_CHANGED
+
+Emitido pelo `BibleVersionService` quando a versão é trocada sozinha, por toque
+ou voz. `delivery` é `holyrics`, `local-only`, `failed` ou `next-passage` (não
+havia versículo na tela).
+
+```json
+{
+  "versionId": "pt_naa",
+  "version": "NAA",
+  "source": "manual",
+  "delivery": "next-passage"
+}
+```
 
 ### HOLYRICS_CONNECTED
 

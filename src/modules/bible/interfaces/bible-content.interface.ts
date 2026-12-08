@@ -1,11 +1,32 @@
 export type BibleTestament = 'old' | 'new';
 export type BibleDataSource = 'local-fallback';
+export type BibleVersionSource = 'holyrics' | 'local-fallback';
 
 export interface BibleVersion {
   id: string;
   name: string;
   abbreviation: string;
+  /** Valor enviado ao Holyrics no parâmetro `version` de `ShowVerse`. */
+  holyricsVersion: string;
+  /** Nomes extras (atalhos do Holyrics) aceitos por voz. */
+  aliases: string[];
   contentAvailable: false;
+}
+
+export interface BibleVersionCatalog {
+  source: BibleVersionSource;
+  items: BibleVersion[];
+  warning: string | null;
+}
+
+export interface BibleVersionChange {
+  version: BibleVersion;
+  delivery:
+    | 'holyrics'
+    | 'local-only'
+    | 'failed'
+    | 'next-passage'
+    | 'unchanged';
 }
 
 export interface BibleBook {
@@ -58,8 +79,8 @@ export interface BibleCollectionResponse<T> {
   items: T[];
 }
 
-export interface BibleVersionsResponse
-  extends BibleCollectionResponse<BibleVersion> {
+export interface BibleVersionsResponse extends BibleVersionCatalog {
+  fallback: boolean;
   currentVersionId: string;
 }
 

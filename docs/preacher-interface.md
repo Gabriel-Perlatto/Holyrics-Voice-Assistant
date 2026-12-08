@@ -8,7 +8,7 @@ A rota `/preacher` permite selecionar manualmente:
 2. capítulo;
 3. versículo.
 
-A interface não contém texto bíblico nem comandos de voz. Na Phase 6, ela
+A interface não contém texto bíblico. Na Phase 6, ela
 recebe eventos locais para sincronizar seleções entre dispositivos.
 
 ## Navegação
@@ -21,6 +21,7 @@ GET /api/bible/books
 GET /api/bible/books/:book/chapters
 GET /api/bible/books/:book/chapters/:chapter/verses
 POST /api/bible/selection
+POST /api/bible/version
 ```
 
 O frontend não importa dados internos do backend.
@@ -40,19 +41,13 @@ Ao selecionar um capítulo, o foco visual do botão é removido antes de mostrar
 os versículos. Estilos de `hover` são aplicados somente em dispositivos que
 suportam cursor, evitando marca persistente após toque em celulares.
 
-## Versão favorita
+## Versão da Bíblia
 
-A versão escolhida é salva no navegador com a chave:
-
-```txt
-holyrics-voice-assistant.preacher.version
-```
-
-Ao abrir a página, a preferência é restaurada se ainda existir entre as
-versões retornadas pela API. Caso contrário, a tela usa a versão atual
-informada pelo backend.
-
-Essa preferência é por navegador/dispositivo e não exige login.
+A lista vem do Holyrics (selo “Do Holyrics”) ou, sem resposta dele, da lista
+padrão (selo “Lista padrão”). Tocar numa versão a torna a versão atual para
+todos os dispositivos e para os comandos de voz; a escolha é salva no servidor
+e sobrevive a reinícios. Se houver um versículo na tela, ele é reapresentado na
+nova versão.
 
 ## Seleção da passagem
 
@@ -70,29 +65,17 @@ Ao tocar em um versículo, o frontend envia:
 O backend valida todos os campos e atualiza o contexto bíblico em memória.
 Na Phase 9.5, também tenta projetar a passagem com `ShowVerse`.
 
-## Limitação da implementação atual
-
-A pesquisa oficial confirmou a ação `ShowVerse` no API Server do Holyrics,
-mas ela ainda não está implementada no `HolyricsModule`. Portanto, o backend
-continua retornando:
-
-```json
-{
-  "accepted": true,
-  "delivery": "local-only",
-  "deliveredToHolyrics": false
-}
-```
+## Resultado do envio
 
 A interface informa de forma compacta se a passagem foi enviada ao Holyrics,
 ficou somente local ou falhou. A seleção local permanece mesmo em falha.
-Consulte `docs/holyrics-api-research.md`.
 
 ## Sincronização em tempo real
 
 O cliente `public/js/websocket.js` conecta ao namespace `/realtime`.
 
-Ao receber `BIBLE_CHANGED`, a tela:
+Ao receber `BIBLE_VERSION_CHANGED`, a tela destaca a nova versão. Ao receber
+`BIBLE_CHANGED`, a tela:
 
 - localiza a versão e o livro nos dados já carregados;
 - consulta capítulos e versículos pelos endpoints HTTP existentes;

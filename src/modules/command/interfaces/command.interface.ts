@@ -15,6 +15,12 @@ export interface NavigationCommand {
     | CommandType.PREVIOUS_CHAPTER;
 }
 
+export interface VersionCommand {
+  type: CommandType.CHANGE_VERSION;
+  versionId: string;
+  version: string;
+}
+
 export interface UnknownCommand {
   type: CommandType.UNKNOWN;
 }
@@ -22,6 +28,7 @@ export interface UnknownCommand {
 export type StructuredCommand =
   | BibleReferenceCommand
   | NavigationCommand
+  | VersionCommand
   | UnknownCommand;
 
 export type IdentifiedCommand = StructuredCommand & {

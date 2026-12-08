@@ -6,6 +6,8 @@ import type { RealtimeService } from '../../realtime/services/realtime.service';
 import { LocalBibleContentProvider } from '../providers/local-bible-content.provider';
 import { BibleContextService } from './bible-context.service';
 import { BibleNavigationService } from './bible-navigation.service';
+import { BibleVersionService } from './bible-version.service';
+import { createVersionSettings } from './version-settings.fixture';
 
 describe('BibleNavigationService', () => {
   const reference = (
@@ -36,6 +38,7 @@ describe('BibleNavigationService', () => {
       emit: jest.fn(),
     } as unknown as jest.Mocked<RealtimeService>;
     const projection = {
+      listVersions: jest.fn(async () => ({ ok: false, reason: 'Fora.' })),
       project: jest.fn(async () => ({
         reference: 'João 3:16',
         version: 'NVI',
@@ -51,6 +54,13 @@ describe('BibleNavigationService', () => {
       context,
       realtime,
       projection,
+      new BibleVersionService(
+        new LocalBibleContentProvider(),
+        context,
+        createVersionSettings(),
+        realtime,
+        projection,
+      ),
     );
 
     return { context, realtime, projection, service };
@@ -221,6 +231,7 @@ describe('BibleNavigationService', () => {
           chapter: 3,
           verse: 16,
           version: 'NVI',
+          versionId: 'nvi',
           source: 'voice',
           delivery,
           deliveredToHolyrics,

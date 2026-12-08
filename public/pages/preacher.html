@@ -10,7 +10,6 @@
     <title>Pregador | Holyrics Voice Assistant</title>
     <link rel="stylesheet" href="/css/base.css" />
     <script src="/js/base.js" defer></script>
-    <script src="/js/preacher-preferences.js" defer></script>
     <script src="/socket.io/socket.io.js" defer></script>
     <script src="/js/websocket.js" defer></script>
     <script src="/js/preacher.js" defer></script>
@@ -66,7 +65,7 @@
       >
         <div class="preacher-panel__heading">
           <h2 id="versions-title">Versão</h2>
-          <span class="source-badge">Referência local</span>
+          <span class="source-badge" data-version-source></span>
         </div>
         <div
           class="version-grid"

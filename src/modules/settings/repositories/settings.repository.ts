@@ -101,6 +101,21 @@ export class SettingsRepository implements OnModuleDestroy {
     return this.find();
   }
 
+  /** Fica fora de `Settings`: muda durante o culto, não pelo formulário. */
+  findBibleVersionId(): string | null {
+    const row = this.database
+      .prepare('SELECT bible_version_id FROM settings WHERE id = 1')
+      .get() as { bible_version_id: string | null };
+
+    return row.bible_version_id;
+  }
+
+  saveBibleVersionId(versionId: string): void {
+    this.database
+      .prepare('UPDATE settings SET bible_version_id = ? WHERE id = 1')
+      .run(versionId);
+  }
+
   onModuleDestroy(): void {
     this.database.close();
   }
@@ -121,6 +136,7 @@ export class SettingsRepository implements OnModuleDestroy {
         speech_auto_start INTEGER NOT NULL DEFAULT 0,
         voice_command_mode TEXT NOT NULL DEFAULT 'conservative',
         voice_activation_word TEXT DEFAULT 'sistema',
+        bible_version_id TEXT,
         updated_at TEXT NOT NULL
       );
     `);
@@ -132,6 +148,7 @@ export class SettingsRepository implements OnModuleDestroy {
     this.migrateVoiceCommandModeColumn();
     this.migrateVoiceActivationWordColumn();
     this.migrateSpeechEngineColumn();
+    this.migrateBibleVersionColumn();
 
     this.database
       .prepare(
@@ -256,6 +273,18 @@ export class SettingsRepository implements OnModuleDestroy {
     if (!columns.some(({ name }) => name === 'speech_engine')) {
       this.database.exec(
         "ALTER TABLE settings ADD COLUMN speech_engine TEXT NOT NULL DEFAULT 'vosk'",
+      );
+    }
+  }
+
+  private migrateBibleVersionColumn(): void {
+    const columns = this.database
+      .prepare('PRAGMA table_info(settings)')
+      .all() as Array<{ name: string }>;
+
+    if (!columns.some(({ name }) => name === 'bible_version_id')) {
+      this.database.exec(
+        'ALTER TABLE settings ADD COLUMN bible_version_id TEXT',
       );
     }
   }

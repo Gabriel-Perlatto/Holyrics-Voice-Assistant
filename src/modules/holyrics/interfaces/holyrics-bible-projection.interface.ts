@@ -17,3 +17,15 @@ export interface HolyricsBibleProjectionResult {
   error: string | null;
   attemptedAt: string;
 }
+
+/** Item de `GetBibleVersionsV2`: uma versão ou um atalho para ela. */
+export interface HolyricsBibleVersionItem {
+  key: string;
+  version: string;
+  title: string;
+  language: string | null;
+}
+
+export type HolyricsBibleVersionList =
+  | { ok: true; items: HolyricsBibleVersionItem[] }
+  | { ok: false; reason: string };

@@ -12,7 +12,6 @@ Também está implementada a apresentação de passagens com `ShowVerse`.
 
 Ainda não estão implementados:
 
-- consulta de versões instaladas com `GetBibleVersionsV2`;
 - controles de músicas, playlists ou louvor;
 - polling contínuo;
 - API remota pela internet.
@@ -42,8 +41,10 @@ No computador que executa o Holyrics:
 5. crie um token;
 6. conceda:
    - `GetVersion`;
-   - `GetAPIServerInfo`.
-   - `ShowVerse`.
+   - `GetAPIServerInfo`;
+   - `ShowVerse`;
+   - `GetBibleVersionsV2` (lista de versões da Bíblia);
+   - `GetCurrentPresentation` (para trocar a versão do versículo na tela).
 
 Depois, em `/settings`, informe host/IP, porta e token e clique em “Validar
 API Holyrics”. O botão salva os valores atuais do formulário antes de testar a
@@ -147,10 +148,22 @@ Content-Type: application/json
 seleciona a referência na janela bíblica. `SetBibleSettings` não é usado para
 evitar alterar configurações globais do Holyrics.
 
-A versão local é convertida para sua abreviação (`NVI`, `ACF`, `NAA` ou
-`ARC`) e enviada junto da referência. O sistema não consulta
-`GetBibleVersionsV2` nesta fase; portanto, a igreja deve confirmar que a
-abreviação está instalada e reconhecida pelo Holyrics.
+## Versões da Bíblia (Phase 10.6)
+
+`GetBibleVersionsV2` informa as versões instaladas. O identificador de cada uma
+(por exemplo `pt_nvi`) é enviado no parâmetro `version` de `ShowVerse`. Atalhos
+configurados no Holyrics são aceitos como apelidos na voz.
+
+Sem resposta do Holyrics (não configurado, fora do ar ou sem permissão), o
+sistema usa a lista padrão ACF, ARC, NAA e NVI, envia a abreviação e mostra o
+motivo em `/preacher`.
+
+Ao trocar a versão, o versículo atual só é reapresentado se
+`GetCurrentPresentation` informar que há um versículo na tela. Assim a troca
+nunca cobre uma música ou outro item.
+
+> Validado apenas com um servidor simulado no formato da documentação. Falta
+> confirmar num Holyrics real que `ShowVerse` aceita o identificador da versão.
 
 Resultados:
 

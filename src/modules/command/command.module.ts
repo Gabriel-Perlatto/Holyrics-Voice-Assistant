@@ -3,6 +3,7 @@ import { BibleModule } from '../bible/bible.module';
 import { SettingsModule } from '../settings/settings.module';
 import { CommandController } from './controllers/command.controller';
 import { PtBrCommandParser } from './parsers/pt-br-command.parser';
+import { BibleVersionPhraseService } from './services/bible-version-phrase.service';
 import { BookNameCorrectionService } from './services/book-name-correction.service';
 import { CommandContextService } from './services/command-context.service';
 import { CommandIntentGuardService } from './services/command-intent-guard.service';
@@ -20,6 +21,7 @@ import { TranscriptionCorrectionService } from './services/transcription-correct
     NumberNormalizerService,
     TranscriptionCorrectionService,
     BookNameCorrectionService,
+    BibleVersionPhraseService,
     CommandContextService,
     CommandIntentSignalsService,
     CommandRepetitionService,

@@ -92,11 +92,11 @@ e versículos pelos endpoints existentes e mostra a seleção sem exigir clique.
 
 ## Limitações
 
-- contexto não persiste após reiniciar;
+- a passagem atual não persiste após reiniciar (a versão persiste);
 - comandos relativos precisam de contexto válido;
 - limites absolutos não emitem mudanças redundantes;
-- a versão local é enviada como abreviação, mas precisa existir na instalação
-  do Holyrics;
+- sem a lista do Holyrics, a versão é enviada como abreviação e precisa existir
+  na instalação;
 - não há confirmação posterior de qual versão ficou visível;
 - não existem funcionalidades de louvor;
 - o guard usa regras determinísticas e pode exigir novas expressões explícitas

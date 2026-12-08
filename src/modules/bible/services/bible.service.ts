@@ -21,6 +21,7 @@ import {
   type BibleContentProvider,
 } from '../interfaces/bible-content-provider.interface';
 import { BibleContextService } from './bible-context.service';
+import { BibleVersionService } from './bible-version.service';
 import { BookAliasService } from './book-alias.service';
 
 @Injectable()
@@ -32,14 +33,16 @@ export class BibleService {
     private readonly contextService: BibleContextService,
     private readonly realtimeService: RealtimeService,
     private readonly projectionService: HolyricsBibleProjectionService,
+    private readonly versionService: BibleVersionService,
   ) {}
 
-  getVersions(): BibleVersionsResponse {
+  async getVersions(): Promise<BibleVersionsResponse> {
+    const catalog = await this.versionService.getCatalog();
+
     return {
-      source: this.contentProvider.source,
-      fallback: true,
-      currentVersionId: this.contextService.getContext().versionId,
-      items: this.contentProvider.listVersions(),
+      ...catalog,
+      fallback: catalog.source === 'local-fallback',
+      currentVersionId: this.versionService.current().id,
     };
   }
 
@@ -81,7 +84,7 @@ export class BibleService {
       fallback: true,
       book,
       chapter,
-      currentVersionId: this.contextService.getContext().versionId,
+      currentVersionId: this.versionService.current().id,
       contentAvailable: false,
       items: this.contentProvider.listVerses(book.id, chapter),
     };
@@ -94,7 +97,10 @@ export class BibleService {
       throw new BadRequestException('Seleção bíblica inválida.');
     }
 
-    const versionId = this.validateVersion(input.versionId);
+    const requestedVersionId = this.validateRequiredText(
+      input.versionId,
+      'versão',
+    );
     const bookId = this.validateRequiredText(input.bookId, 'livro');
     const chapter = this.validatePositiveInteger(input.chapter, 'capítulo');
     const verse = this.validatePositiveInteger(input.verse, 'versículo');
@@ -113,6 +119,10 @@ export class BibleService {
       );
     }
 
+    const version = await this.versionService.require(requestedVersionId);
+    const versionId = version.id;
+
+    this.versionService.use(version);
     this.contextService.selectPassage({
       versionId,
       bookId: book.id,
@@ -120,13 +130,10 @@ export class BibleService {
       verse,
     });
 
-    const version = this.contentProvider
-      .listVersions()
-      .find(({ id }) => id === versionId);
     const reference = `${book.name} ${chapter}:${verse}`;
     const projection = await this.projectionService.project({
       reference,
-      version: version?.abbreviation ?? versionId.toUpperCase(),
+      version: version.holyricsVersion,
     });
     const response: BibleSelectionResponse = {
       accepted: true,
@@ -149,7 +156,8 @@ export class BibleService {
       book: response.selection.bookId,
       chapter: response.selection.chapter,
       verse: response.selection.verse,
-      version: version?.abbreviation ?? versionId.toUpperCase(),
+      version: version.abbreviation,
+      versionId,
       source: 'manual',
       delivery: response.delivery,
       deliveredToHolyrics: response.deliveredToHolyrics,
@@ -189,21 +197,6 @@ export class BibleService {
     }
 
     return chapter;
-  }
-
-  private validateVersion(value: unknown): string {
-    const versionId = this.validateRequiredText(value, 'versão');
-    const versionExists = this.contentProvider
-      .listVersions()
-      .some(({ id }) => id === versionId);
-
-    if (!versionExists) {
-      throw new NotFoundException(
-        `Versão bíblica não encontrada: ${versionId}.`,
-      );
-    }
-
-    return versionId;
   }
 
   private validateRequiredText(value: unknown, field: string): string {

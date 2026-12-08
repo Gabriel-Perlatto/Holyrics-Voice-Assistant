@@ -32,7 +32,7 @@ As **Phases 0 a 9.13** estão concluídas. Esta versão contém:
 - contexto bíblico inicial e identificadores locais de versão;
 - interface mobile-first do pregador;
 - navegação em grade por livro, capítulo e versículo;
-- versão favorita persistida por dispositivo;
+- lista de versões da Bíblia obtida do Holyrics, com troca por toque ou voz;
 - registro local da passagem selecionada no backend;
 - Realtime Module com Socket.IO local;
 - sincronização de configurações, passagem bíblica e estado testado do
@@ -162,7 +162,8 @@ Endpoint disponível:
 - `POST /api/holyrics/authentication/validate` — valida o token.
 - `POST /api/holyrics/info` — consulta versão e API Server.
 - `POST /api/holyrics/permissions/check` — verifica ações permitidas.
-- `GET /api/bible/versions` — identificadores locais de versão.
+- `GET /api/bible/versions` — versões do Holyrics ou lista padrão.
+- `POST /api/bible/version` — troca a versão atual.
 - `GET /api/bible/books` — livros e aliases `pt-BR`.
 - `GET /api/bible/books/:book/chapters` — capítulos e contagem de versículos.
 - `GET /api/bible/books/:book/chapters/:chapter/verses` — números dos
@@ -333,7 +334,7 @@ Os testes atuais cobrem:
 - contexto bíblico inicial;
 - validação de livros e capítulos;
 - seleção validada de passagem e versão;
-- persistência/restauração da versão favorita no `localStorage`;
+- listagem, persistência e troca de versão da Bíblia;
 - serviço e gateway de eventos em tempo real;
 - payloads seguros de configurações, Bíblia e Holyrics;
 - emissão de eventos sem depender de navegador ou Holyrics real;
@@ -423,10 +424,8 @@ A interface do pregador usa grades paginadas em vez de tabelas, selects ou uma
 lista contínua. O JavaScript controla somente a apresentação das etapas e
 consome os endpoints HTTP; validações permanecem no backend.
 
-A versão favorita usa `localStorage`, por dispositivo. A ação oficial
-`ShowVerse` foi confirmada, mas ainda não está implementada. A seleção
-permanece registrada no contexto local e responde explicitamente que não foi
-entregue. Consulte `docs/holyrics-api-research.md`.
+A versão atual da Bíblia é salva no servidor. A lista vem de
+`GetBibleVersionsV2`; consulte `docs/holyrics.md`.
 
 ## Decisões técnicas da Phase 6
 

@@ -12,6 +12,7 @@ import type {
   BibleChaptersResponse,
   BibleSelectionResponse,
   BibleVersesResponse,
+  BibleVersionChange,
   BibleVersionsResponse,
 } from '../interfaces/bible-content.interface';
 import type {
@@ -20,14 +21,26 @@ import type {
 } from '../dto/bible-route-params.dto';
 import type { SelectBiblePassageDto } from '../dto/select-bible-passage.dto';
 import { BibleService } from '../services/bible.service';
+import { BibleVersionService } from '../services/bible-version.service';
 
 @Controller('api/bible')
 export class BibleController {
-  constructor(private readonly bibleService: BibleService) {}
+  constructor(
+    private readonly bibleService: BibleService,
+    private readonly versionService: BibleVersionService,
+  ) {}
 
   @Get('versions')
-  getVersions(): BibleVersionsResponse {
+  getVersions(): Promise<BibleVersionsResponse> {
     return this.bibleService.getVersions();
+  }
+
+  @Post('version')
+  @HttpCode(HttpStatus.OK)
+  changeVersion(
+    @Body() input: { versionId?: unknown },
+  ): Promise<BibleVersionChange> {
+    return this.versionService.change(input?.versionId, 'manual');
   }
 
   @Get('books')

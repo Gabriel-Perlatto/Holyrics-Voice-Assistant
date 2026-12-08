@@ -14,6 +14,7 @@ import type {
 } from '../interfaces/bible-content.interface';
 import type { BibleNavigationStatus } from '../interfaces/bible-navigation.interface';
 import { BibleContextService } from './bible-context.service';
+import { BibleVersionService } from './bible-version.service';
 
 interface ResolvedPassage {
   book: BibleBook;
@@ -32,6 +33,7 @@ export class BibleNavigationService {
     private readonly contextService: BibleContextService,
     private readonly realtimeService: RealtimeService,
     private readonly projectionService: HolyricsBibleProjectionService,
+    private readonly versionService: BibleVersionService,
   ) {}
 
   async apply(
@@ -63,21 +65,18 @@ export class BibleNavigationService {
 
     this.contextService.selectPassage(nextContext);
     this.lastAppliedCommand = { ...command };
-    const version = this.contentProvider
-      .listVersions()
-      .find(({ id }) => id === nextContext.versionId);
-    const versionName =
-      version?.abbreviation ?? nextContext.versionId.toUpperCase();
+    const version = this.versionService.current();
     const projection = await this.projectionService.project({
       reference: `${passage.book.name} ${passage.chapter}:${passage.verse}`,
-      version: versionName,
+      version: version.holyricsVersion,
     });
 
     this.realtimeService.emit(RealtimeEventType.BIBLE_CHANGED, {
       book: passage.book.id,
       chapter: passage.chapter,
       verse: passage.verse,
-      version: versionName,
+      version: version.abbreviation,
+      versionId: version.id,
       source: 'voice',
       delivery: projection.delivery,
       deliveredToHolyrics: projection.deliveredToHolyrics,
@@ -105,7 +104,10 @@ export class BibleNavigationService {
   private resolveCommand(
     command: IdentifiedCommand,
   ): ResolvedPassage | null {
-    if (command.type === CommandType.UNKNOWN) {
+    if (
+      command.type === CommandType.UNKNOWN ||
+      command.type === CommandType.CHANGE_VERSION
+    ) {
       return null;
     }
 
@@ -295,7 +297,7 @@ export class BibleNavigationService {
 
     const book = this.contentProvider.findBook(context.bookId);
     return book
-      ? `${book.name} ${context.chapter}:${context.verse} (${context.versionId.toUpperCase()})`
+      ? `${book.name} ${context.chapter}:${context.verse} (${this.versionService.current().abbreviation})`
       : null;
   }
 

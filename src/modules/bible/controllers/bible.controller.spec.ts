@@ -1,4 +1,5 @@
 import type { BibleService } from '../services/bible.service';
+import type { BibleVersionService } from '../services/bible-version.service';
 import { BibleController } from './bible.controller';
 
 describe('BibleController', () => {
@@ -16,7 +17,10 @@ describe('BibleController', () => {
       input,
     })),
   } as unknown as jest.Mocked<BibleService>;
-  const controller = new BibleController(bibleService);
+  const versionService = {
+    change: jest.fn(),
+  } as unknown as jest.Mocked<BibleVersionService>;
+  const controller = new BibleController(bibleService, versionService);
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -25,6 +29,11 @@ describe('BibleController', () => {
   it('delega a listagem de versões', () => {
     controller.getVersions();
     expect(bibleService.getVersions).toHaveBeenCalledTimes(1);
+  });
+
+  it('repassa a troca de versão como manual', () => {
+    void controller.changeVersion({ versionId: 'pt_nvi' });
+    expect(versionService.change).toHaveBeenCalledWith('pt_nvi', 'manual');
   });
 
   it('delega a listagem de livros', () => {

@@ -15,6 +15,10 @@ export class BibleContextService {
     return { ...this.context };
   }
 
+  setVersion(versionId: string): void {
+    this.context.versionId = versionId;
+  }
+
   selectPassage(context: BibleContext): BibleContext {
     this.context.versionId = context.versionId;
     this.context.bookId = context.bookId;

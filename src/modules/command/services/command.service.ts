@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { BibleNavigationService } from '../../bible/services/bible-navigation.service';
+import { BibleVersionService } from '../../bible/services/bible-version.service';
 import { RealtimeEventType } from '../../realtime/enums/realtime-event-type.enum';
 import { RealtimeService } from '../../realtime/services/realtime.service';
 import { SettingsService } from '../../settings/services/settings.service';
@@ -10,6 +11,7 @@ import type {
   IdentifiedCommand,
 } from '../interfaces/command.interface';
 import { PtBrCommandParser } from '../parsers/pt-br-command.parser';
+import { BibleVersionPhraseService } from './bible-version-phrase.service';
 import { BookNameCorrectionService } from './book-name-correction.service';
 import { CommandContextService } from './command-context.service';
 import { CommandIntentGuardService } from './command-intent-guard.service';
@@ -39,6 +41,8 @@ export class CommandService {
     private readonly navigationService: BibleNavigationService,
     private readonly intentGuard: CommandIntentGuardService,
     private readonly settingsService: SettingsService,
+    private readonly versionService: BibleVersionService,
+    private readonly versionPhrase: BibleVersionPhraseService,
   ) {}
 
   async identify(input: unknown): Promise<CommandIdentification> {
@@ -50,7 +54,17 @@ export class CommandService {
     // coincidência com palavras soltas do segmento novo.
     const previousWasExecuted =
       this.lastCommand?.intentDecision === 'execute';
-    const ownNormalizedInput = this.correctTranscription(input);
+    // A versão sai do texto cru, antes das correções: elas transformariam
+    // "NAA" em "não" e "ARA" em "para".
+    const spokenVersion =
+      typeof input === 'string'
+        ? this.versionPhrase.detect(
+            input,
+            this.versionService.peekCatalog().items,
+          )
+        : null;
+    const spoken = spokenVersion ? spokenVersion.remainder : input;
+    const ownNormalizedInput = this.correctTranscription(spoken);
     const settings = this.settingsService.getSettings();
     const activationWord = settings.voiceActivationWord ?? null;
 
@@ -60,7 +74,7 @@ export class CommandService {
     // real (que grava) só acontece uma vez, depois de escolher entre o
     // segmento isolado e a junção de borda.
     const preview = this.intentGuard.decide(
-      input,
+      spoken,
       normalizedInput,
       command,
       activationWord,
@@ -74,6 +88,7 @@ export class CommandService {
     // mas sem o verbo de ação que ficou no segmento anterior — nos dois, o
     // guard retorna `unknown_or_unsafe` isoladamente.
     if (
+      !spokenVersion &&
       preview.reason === 'unknown_or_unsafe' &&
       typeof input === 'string' &&
       previousNormalizedTranscription &&
@@ -97,12 +112,22 @@ export class CommandService {
       }
     }
 
-    const intent = this.intentGuard.decide(
-      input,
+    let intent = this.intentGuard.decide(
+      spoken,
       normalizedInput,
       command,
       activationWord,
     );
+
+    // Sem outro comando na frase, o pedido é só trocar a versão.
+    if (spokenVersion && command.type === CommandType.UNKNOWN) {
+      command = {
+        type: CommandType.CHANGE_VERSION,
+        versionId: spokenVersion.version.id,
+        version: spokenVersion.version.abbreviation,
+      };
+      intent = { decision: 'execute', reason: 'explicit_action' };
+    }
 
     const confidence =
       command.type === CommandType.UNKNOWN ? 0 : 1;
@@ -141,7 +166,15 @@ export class CommandService {
 
     if (intent.decision === 'execute') {
       try {
-        await this.navigationService.apply(identifiedCommand);
+        if (command.type === CommandType.CHANGE_VERSION) {
+          await this.versionService.change(command.versionId, 'voice');
+        } else {
+          if (spokenVersion) {
+            this.versionService.use(spokenVersion.version);
+          }
+
+          await this.navigationService.apply(identifiedCommand);
+        }
       } catch (error) {
         this.logger.error(
           `Falha ao aplicar comando na navegação: ${

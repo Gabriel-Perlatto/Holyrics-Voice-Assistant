@@ -10,6 +10,7 @@
     currentReference: document.querySelector('[data-current-reference]'),
     currentVersion: document.querySelector('[data-current-version]'),
     versionGrid: document.querySelector('[data-version-grid]'),
+    versionSource: document.querySelector('[data-version-source]'),
     booksPanel: document.querySelector('[data-books-panel]'),
     booksGrid: document.querySelector('[data-books-grid]'),
     booksPager: document.querySelector('[data-books-pager]'),
@@ -170,6 +171,69 @@
     pager.append(previous, next);
   };
 
+  const versionMessages = {
+    holyrics: (name) => `Versículo atualizado para ${name} no Holyrics.`,
+    'local-only': (name) => `Versão ${name} selecionada somente no sistema.`,
+    failed: (name) =>
+      `Versão ${name} selecionada, mas o envio ao Holyrics falhou.`,
+    'next-passage': (name) => `Versão ${name} vale para a próxima passagem.`,
+    unchanged: (name) => `Versão ${name} já está selecionada.`,
+  };
+
+  const showVersion = (version, delivery) => {
+    state.selectedVersion = version;
+    renderVersions();
+    updateHeader();
+    showFeedback(
+      versionMessages[delivery](version.abbreviation),
+      delivery === 'failed' ? 'error' : 'success',
+    );
+  };
+
+  const changeVersion = async (version) => {
+    showFeedback(`Trocando para ${version.abbreviation}...`);
+
+    try {
+      const response = await fetch('/api/bible/version', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ versionId: version.id }),
+      });
+
+      if (!response.ok) {
+        throw new Error(await getErrorMessage(response));
+      }
+
+      showVersion(version, (await response.json()).delivery);
+    } catch (error) {
+      showFeedback(error.message, 'error');
+    }
+  };
+
+  const applyVersions = (response) => {
+    state.versions = response.items;
+    state.selectedVersion =
+      state.versions.find(({ id }) => id === response.currentVersionId) ??
+      state.versions[0];
+    elements.versionSource.textContent = response.fallback
+      ? 'Lista padrão'
+      : 'Do Holyrics';
+    elements.versionSource.title = response.warning ?? '';
+    renderVersions();
+    updateHeader();
+  };
+
+  const reloadVersions = async () => {
+    try {
+      applyVersions(await apiGet('/api/bible/versions'));
+    } catch (error) {
+      showFeedback(error.message, 'error');
+    }
+  };
+
   const renderVersions = () => {
     elements.versionGrid.replaceChildren();
 
@@ -177,16 +241,7 @@
       const selected = version.id === state.selectedVersion?.id;
       const button = createButton(
         version.abbreviation,
-        () => {
-          state.selectedVersion = version;
-          window.PreacherPreferences.saveFavoriteVersion(
-            window.localStorage,
-            version.id,
-          );
-          renderVersions();
-          updateHeader();
-          showFeedback(`Versão ${version.abbreviation} selecionada.`);
-        },
+        () => changeVersion(version),
         {
           className: selected
             ? 'version-button version-button--active'
@@ -371,9 +426,7 @@
     }
 
     const version = state.versions.find(
-      ({ id, abbreviation }) =>
-        id === String(payload.version).toLocaleLowerCase('pt-BR') ||
-        abbreviation === payload.version,
+      ({ id }) => id === payload.versionId,
     );
 
     state.selectedBook = book;
@@ -458,6 +511,22 @@
           void applyBibleChangedEvent(event);
         }
 
+        if (event.type === 'BIBLE_VERSION_CHANGED' && initialized) {
+          const version = state.versions.find(
+            ({ id }) => id === event.payload.versionId,
+          );
+
+          if (version) {
+            showVersion(version, event.payload.delivery);
+          } else {
+            void reloadVersions();
+          }
+        }
+
+        if (event.type === 'SETTINGS_UPDATED' && initialized) {
+          void reloadVersions();
+        }
+
         if (event.type === 'SYSTEM_ERROR') {
           showFeedback(event.payload.message, 'error');
         }
@@ -493,25 +562,17 @@
         apiGet('/api/bible/books'),
       ]);
 
-      state.versions = versionsResponse.items;
       state.books = booksResponse.items;
+      applyVersions(versionsResponse);
 
-      const favoriteVersionId =
-        window.PreacherPreferences.loadFavoriteVersion(
-          window.localStorage,
-        );
-      state.selectedVersion =
-        state.versions.find(({ id }) => id === favoriteVersionId) ??
-        state.versions.find(
-          ({ id }) => id === versionsResponse.currentVersionId,
-        ) ??
-        state.versions[0];
-
-      renderVersions();
       renderBooks();
       updateHeader();
       updatePanels('books');
-      showFeedback('Escolha um livro.');
+      showFeedback(
+        versionsResponse.warning
+          ? `Usando a lista padrão de versões: ${versionsResponse.warning}`
+          : 'Escolha um livro.',
+      );
       initialized = true;
 
       if (pendingBibleEvent) {

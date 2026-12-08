@@ -6,7 +6,7 @@ Holyrics Voice Assistant
 
 ## Status Geral
 
-Fase atual: 10.5 (Motores de Voz Selecionáveis)
+Fase atual: 10.6 (Versões da Bíblia)
 
 ## Fases concluídas
 
@@ -38,6 +38,8 @@ Fase atual: 10.5 (Motores de Voz Selecionáveis)
   `/settings`
 - Phase 10.5 — Nemotron 3.5 e Whisper turbo como opções ao Vosk (precisão
   ainda não validada com áudio real)
+- Phase 10.6 — Versões da Bíblia vindas do Holyrics, com troca por toque ou
+  voz (ainda não validada num Holyrics real)
 
 ## Módulos existentes
 

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { HolyricsModule } from '../holyrics/holyrics.module';
+import { SettingsModule } from '../settings/settings.module';
 import { BibleController } from './controllers/bible.controller';
 import { BibleNavigationController } from './controllers/bible-navigation.controller';
 import { BIBLE_CONTENT_PROVIDER } from './interfaces/bible-content-provider.interface';
@@ -7,10 +8,11 @@ import { LocalBibleContentProvider } from './providers/local-bible-content.provi
 import { BibleContextService } from './services/bible-context.service';
 import { BibleNavigationService } from './services/bible-navigation.service';
 import { BibleService } from './services/bible.service';
+import { BibleVersionService } from './services/bible-version.service';
 import { BookAliasService } from './services/book-alias.service';
 
 @Module({
-  imports: [HolyricsModule],
+  imports: [HolyricsModule, SettingsModule],
   controllers: [BibleController, BibleNavigationController],
   providers: [
     LocalBibleContentProvider,
@@ -22,11 +24,13 @@ import { BookAliasService } from './services/book-alias.service';
     BibleContextService,
     BibleNavigationService,
     BibleService,
+    BibleVersionService,
   ],
   exports: [
     BibleService,
     BibleContextService,
     BibleNavigationService,
+    BibleVersionService,
   ],
 })
 export class BibleModule {}

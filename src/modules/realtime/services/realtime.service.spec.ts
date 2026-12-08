@@ -17,6 +17,7 @@ describe('RealtimeService', () => {
       chapter: 3,
       verse: 16,
       version: 'NVI',
+      versionId: 'nvi',
       source: 'voice',
       delivery: 'local-only',
       deliveredToHolyrics: false,

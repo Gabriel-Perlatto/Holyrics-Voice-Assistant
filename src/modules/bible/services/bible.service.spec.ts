@@ -9,6 +9,8 @@ import { LocalBibleContentProvider } from '../providers/local-bible-content.prov
 import { BibleContextService } from './bible-context.service';
 import { BibleService } from './bible.service';
 import { BookAliasService } from './book-alias.service';
+import { BibleVersionService } from './bible-version.service';
+import { createVersionSettings } from './version-settings.fixture';
 
 describe('BibleService', () => {
   const createRealtimeService = (): jest.Mocked<RealtimeService> =>
@@ -19,6 +21,7 @@ describe('BibleService', () => {
   const createService = (
     realtimeService = createRealtimeService(),
     projectionService = {
+      listVersions: jest.fn(async () => ({ ok: false, reason: 'Fora.' })),
       project: jest.fn(async () => ({
         reference: 'João 3:16',
         version: 'ACF',
@@ -29,20 +32,32 @@ describe('BibleService', () => {
         attemptedAt: '2026-06-20T00:00:00.000Z',
       })),
     } as unknown as jest.Mocked<HolyricsBibleProjectionService>,
-  ) => ({
-    realtimeService,
-    projectionService,
-    service: new BibleService(
-      new LocalBibleContentProvider(),
-      new BookAliasService(),
-      new BibleContextService(),
+  ) => {
+    const context = new BibleContextService();
+    const content = new LocalBibleContentProvider();
+
+    return {
       realtimeService,
       projectionService,
-    ),
-  });
+      service: new BibleService(
+        content,
+        new BookAliasService(),
+        context,
+        realtimeService,
+        projectionService,
+        new BibleVersionService(
+          content,
+          context,
+          createVersionSettings(),
+          realtimeService,
+          projectionService,
+        ),
+      ),
+    };
+  };
 
-  it('identifica claramente versões como fallback local', () => {
-    const response = createService().service.getVersions();
+  it('identifica claramente versões como fallback local', async () => {
+    const response = await createService().service.getVersions();
 
     expect(response).toEqual(
       expect.objectContaining({
@@ -142,6 +157,7 @@ describe('BibleService', () => {
         chapter: 3,
         verse: 16,
         version: 'ACF',
+        versionId: 'acf',
         source: 'manual',
         delivery: 'local-only',
         deliveredToHolyrics: false,

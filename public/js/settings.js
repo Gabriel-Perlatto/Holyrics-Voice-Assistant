@@ -71,6 +71,10 @@
         reference += `:${command.verse}`;
       }
     }
+
+    if (command.type === 'CHANGE_VERSION') {
+      reference = ` · ${command.version}`;
+    }
     const confidence =
       typeof command.confidence === 'number'
         ? ` · confiança ${command.confidence}`
@@ -973,7 +977,10 @@
           void loadCommandDiagnostics();
         }
 
-        if (event.type === 'BIBLE_CHANGED') {
+        if (
+          event.type === 'BIBLE_CHANGED' ||
+          event.type === 'BIBLE_VERSION_CHANGED'
+        ) {
           void loadNavigationDiagnostics();
           void loadProjectionDiagnostics();
         }
