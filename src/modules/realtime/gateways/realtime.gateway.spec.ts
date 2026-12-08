@@ -17,6 +17,7 @@ describe('RealtimeGateway', () => {
         holyricsApiTokenConfigured: true,
         language: 'pt-BR',
         microphoneConfigured: false,
+        speechEngine: 'vosk',
         voskModelConfigured: false,
         speechAutoStart: false,
         voiceActivationWord: 'sistema',

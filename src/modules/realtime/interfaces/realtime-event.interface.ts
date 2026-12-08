@@ -1,3 +1,4 @@
+import type { SpeechEngine } from '../../speech/interfaces/speech.interface';
 import { RealtimeEventType } from '../enums/realtime-event-type.enum';
 import type { CommandIdentification } from '../../command/interfaces/command.interface';
 import type { HolyricsConnectionMode } from '../../settings/interfaces/settings.interface';
@@ -27,6 +28,7 @@ export interface BibleChangedPayload {
 }
 
 export interface SettingsUpdatedPayload {
+  speechEngine: SpeechEngine;
   holyricsConfigured: boolean;
   holyricsConnectionMode: HolyricsConnectionMode;
   holyricsApiKeyConfigured: boolean;
@@ -45,20 +47,20 @@ export interface SystemErrorPayload {
 }
 
 export interface SpeechStartedPayload {
-  provider: 'vosk';
+  provider: SpeechEngine;
   model: string;
   microphone: string;
 }
 
 export interface SpeechStoppedPayload {
-  provider: 'vosk';
+  provider: SpeechEngine;
   reason: 'requested' | 'capture-error' | 'shutdown';
 }
 
 export interface TranscriptionReceivedPayload {
   text: string;
   final: boolean;
-  provider: 'vosk';
+  provider: SpeechEngine;
   receivedAt: string;
 }
 

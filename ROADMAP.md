@@ -1226,6 +1226,33 @@ Critérios de aceite:
 
 ---
 
+# Phase 10.5 - Motores de Voz Selecionáveis
+
+Objetivo:
+
+Permitir escolher, além do Vosk, o Nemotron 3.5 e o Whisper turbo, ambos
+locais, para melhorar a transcrição em pregações.
+
+Status: **Implementada em 8 de dezembro de 2026; falta validar a precisão com
+áudio real.**
+
+Tarefas:
+
+- [x] providers para Nemotron (streaming) e Whisper (por trecho)
+- [x] seletor de motor em `/settings`, persistido
+- [x] corrigir "Salmos" sendo trocado por "Amós" pela correção automática
+- [x] entender pontuação, ordinais ("1ª") e intervalos ("4-7")
+- [x] documentar a instalação dos modelos
+- [ ] comparar os três motores com áudio real de pregação
+- [ ] testar no computador que será usado na igreja
+
+Fora de escopo:
+
+- serviços de transcrição na nuvem
+- uso de placa de vídeo
+
+---
+
 # Phase 11 - Documentation for Open Source
 
 Objetivo:

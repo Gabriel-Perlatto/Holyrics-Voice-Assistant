@@ -516,3 +516,10 @@ Somente decisões `execute` seguem para o `BibleNavigationService`. Uma decisão
   adicionadas às listas de `CommandIntentSignalsService`; novas confusões de
   transcrição devem ser adicionadas ao mapa do
   `TranscriptionCorrectionService`.
+
+## Pontuação e nomes de livros (Phase 10.5)
+
+O parser aceita o texto pontuado do Whisper, inclusive "1ª Coríntios" e
+intervalos como "13, 4-7" (vale o primeiro versículo). Palavras que fazem parte
+de nomes de livros não passam pela correção de palavras-chave: antes disso,
+"Salmos 3" era convertido em "Amós 3".

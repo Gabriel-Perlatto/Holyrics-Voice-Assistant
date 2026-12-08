@@ -138,6 +138,41 @@ Agora a chamada trata a rejeição explicitamente: registra um erro no log do
 segura para o usuário. A captura de áudio continua normalmente; apenas
 aquele comando específico é perdido.
 
+## Motores selecionáveis (Phase 10.5)
+
+O motor é escolhido em `/settings`. Depois de trocar, salve, pare a captura e
+inicie novamente. Só um motor fica carregado por vez.
+`SelectableSpeechProvider` repassa as chamadas ao motor escolhido, e o restante
+do sistema continua recebendo apenas transcrições genéricas.
+
+| Motor | Provider | Como transcreve |
+| --- | --- | --- |
+| `vosk` (padrão) | `VoskSpeechProvider` | Enquanto a pessoa fala |
+| `nemotron` | `NemotronSpeechProvider` | Enquanto a pessoa fala |
+| `whisper` | `WhisperSpeechProvider` | Ao fim de cada trecho detectado |
+
+Os dois últimos usam `sherpa-onnx-node`. A instalação dos modelos está em
+[`models/README.md`](../models/README.md). Uma frase é fechada após uma pausa
+ou, sem pausa, após cerca de 12 segundos.
+
+Medições de 8 de dezembro de 2026 num Intel i5-1135G7, sem placa de vídeo, com
+15 segundos de voz sintética:
+
+| Motor | Tempo de processamento / duração do áudio | Memória do processo |
+| --- | --- | --- |
+| Nemotron | 0,22 | cerca de 1 GB |
+| Whisper turbo | 0,44 | cerca de 1,6 GB |
+
+Limitações:
+
+- a precisão em português **ainda não foi validada com voz humana**; com a voz
+  sintética, o Whisper acertou a maior parte e o Nemotron não;
+- o Whisper não mostra texto parcial e, se o computador não acompanhar a fala,
+  descarta o trecho mais antigo da fila e registra um aviso no log;
+- o Whisper pode inventar texto a partir de música ou ruído;
+- os modelos têm licenças próprias (o Nemotron é publicado como OpenMDW-1.1) e
+  não são distribuídos por este repositório.
+
 ## Captura de áudio
 
 O backend usa `ffmpeg` para produzir PCM `s16le`, mono, a 16 kHz:

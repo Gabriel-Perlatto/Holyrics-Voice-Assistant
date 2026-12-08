@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { PT_BR_BIBLE_BOOKS } from '../../bible/data/pt-BR/books';
 
 interface TextWord {
   value: string;
@@ -77,6 +78,21 @@ const VOCABULARY = [
 
 const MINIMUM_WORD_LENGTH = 3;
 
+/**
+ * Palavras que fazem parte de nomes de livros nunca passam pela correção por
+ * distância: "salmos" fica a duas edições de "vamos" e acabava virando "amós".
+ */
+const BIBLE_BOOK_WORDS = new Set(
+  PT_BR_BIBLE_BOOKS.flatMap((book) => [book.id, ...book.aliases]).flatMap(
+    (name) =>
+      name
+        .toLocaleLowerCase('pt-BR')
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '')
+        .split(/[^a-z]+/),
+  ),
+);
+
 @Injectable()
 export class TranscriptionCorrectionService {
   correct(input: unknown): string {
@@ -114,7 +130,7 @@ export class TranscriptionCorrectionService {
       return known;
     }
 
-    if (VOCABULARY.includes(normalized)) {
+    if (VOCABULARY.includes(normalized) || BIBLE_BOOK_WORDS.has(normalized)) {
       return null;
     }
 

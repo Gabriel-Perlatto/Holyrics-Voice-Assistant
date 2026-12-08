@@ -1,6 +1,11 @@
 import { Module } from '@nestjs/common';
 import { CommandModule } from '../command/command.module';
 import { SettingsModule } from '../settings/settings.module';
+import { SHERPA_RUNTIME_LOADER } from './interfaces/sherpa-runtime.interface';
+import { NemotronSpeechProvider } from './providers/nemotron-speech.provider';
+import { SelectableSpeechProvider } from './providers/selectable-speech.provider';
+import { NodeSherpaRuntimeLoader } from './providers/sherpa-runtime.loader';
+import { WhisperSpeechProvider } from './providers/whisper-speech.provider';
 import { SpeechController } from './controllers/speech.controller';
 import { SPEECH_PROVIDER } from './interfaces/speech-provider.interface';
 import {
@@ -19,6 +24,14 @@ import { SpeechService } from './services/speech.service';
     FfmpegAudioCapture,
     NodeVoskRuntimeLoader,
     VoskSpeechProvider,
+    NodeSherpaRuntimeLoader,
+    NemotronSpeechProvider,
+    WhisperSpeechProvider,
+    SelectableSpeechProvider,
+    {
+      provide: SHERPA_RUNTIME_LOADER,
+      useExisting: NodeSherpaRuntimeLoader,
+    },
     {
       provide: AUDIO_CAPTURE,
       useExisting: FfmpegAudioCapture,
@@ -29,7 +42,7 @@ import { SpeechService } from './services/speech.service';
     },
     {
       provide: SPEECH_PROVIDER,
-      useExisting: VoskSpeechProvider,
+      useExisting: SelectableSpeechProvider,
     },
     SpeechService,
   ],

@@ -14,6 +14,7 @@ describe('SettingsService', () => {
     holyricsApiToken: null,
     language: 'pt-BR',
     microphone: null,
+    speechEngine: 'vosk' as const,
     voskModelPath: null,
     speechAutoStart: false,
     voiceActivationWord: 'sistema' as string | null,
@@ -60,6 +61,7 @@ describe('SettingsService', () => {
       holyricsApiTokenConfigured: false,
       language: 'pt-BR',
       microphone: null,
+      speechEngine: 'vosk' as const,
       voskModelPath: null,
       speechAutoStart: false,
       voiceActivationWord: 'sistema',
@@ -85,6 +87,7 @@ describe('SettingsService', () => {
       holyricsApiToken: ' secret-token ',
       language: 'pt-BR',
       microphone: ' Microfone USB ',
+      speechEngine: 'vosk' as const,
       voskModelPath: ' /modelos/vosk-pt ',
       speechAutoStart: true,
       voiceActivationWord: ' Assistente ',
@@ -98,6 +101,7 @@ describe('SettingsService', () => {
       holyricsApiToken: 'secret-token',
       language: 'pt-BR',
       microphone: 'Microfone USB',
+      speechEngine: 'vosk' as const,
       voskModelPath: '/modelos/vosk-pt',
       speechAutoStart: true,
       voiceActivationWord: 'Assistente',
@@ -119,6 +123,7 @@ describe('SettingsService', () => {
         language: 'pt-BR',
         microphoneConfigured: true,
         voskModelConfigured: true,
+        speechEngine: 'vosk',
         speechAutoStart: true,
         voiceActivationWord: 'Assistente',
         updatedAt: '2026-06-20T01:00:00.000Z',
@@ -141,6 +146,7 @@ describe('SettingsService', () => {
       holyricsApiToken: undefined,
       language: 'pt-BR',
       microphone: '',
+      speechEngine: 'vosk' as const,
       voskModelPath: null,
       speechAutoStart: false,
     });
@@ -152,6 +158,7 @@ describe('SettingsService', () => {
         holyricsApiKey: null,
         holyricsApiToken: null,
         microphone: null,
+        speechEngine: 'vosk' as const,
         voskModelPath: null,
       }),
     );
@@ -166,6 +173,7 @@ describe('SettingsService', () => {
         holyricsApiToken: undefined,
         language: 'pt-BR',
         microphone: null,
+        speechEngine: 'vosk' as const,
         voskModelPath: null,
       },
     ],
@@ -177,6 +185,7 @@ describe('SettingsService', () => {
         holyricsApiToken: undefined,
         language: 'pt-BR',
         microphone: null,
+        speechEngine: 'vosk' as const,
         voskModelPath: null,
       },
     ],
@@ -188,6 +197,7 @@ describe('SettingsService', () => {
         holyricsApiToken: undefined,
         language: 'português',
         microphone: null,
+        speechEngine: 'vosk' as const,
         voskModelPath: null,
       },
     ],
@@ -214,6 +224,7 @@ describe('SettingsService', () => {
       holyricsPort: 8091,
       language: 'pt-BR',
       microphone: null,
+      speechEngine: 'vosk' as const,
       voskModelPath: null,
     });
 
@@ -238,6 +249,7 @@ describe('SettingsService', () => {
       holyricsPort: null,
       language: 'pt-BR',
       microphone: null,
+      speechEngine: 'vosk' as const,
       voskModelPath: null,
     });
 
@@ -261,6 +273,7 @@ describe('SettingsService', () => {
       holyricsPort: null,
       language: 'pt-BR',
       microphone: null,
+      speechEngine: 'vosk' as const,
       voskModelPath: null,
     });
 
@@ -279,6 +292,7 @@ describe('SettingsService', () => {
       holyricsPort: null,
       language: 'pt-BR',
       microphone: null,
+      speechEngine: 'vosk' as const,
       voskModelPath: null,
       voiceActivationWord: '',
     });
@@ -299,6 +313,7 @@ describe('SettingsService', () => {
         holyricsPort: null,
         language: 'pt-BR',
         microphone: null,
+        speechEngine: 'vosk' as const,
         voskModelPath: null,
         voiceActivationWord: 'a'.repeat(51),
       }),
@@ -314,6 +329,7 @@ describe('SettingsService', () => {
       holyricsApiToken: null,
       language: 'pt-BR',
       microphone: null,
+      speechEngine: 'vosk' as const,
       voskModelPath: null,
     });
 
@@ -333,6 +349,7 @@ describe('SettingsService', () => {
       holyricsApiKey: null,
       language: 'pt-BR',
       microphone: null,
+      speechEngine: 'vosk' as const,
       voskModelPath: null,
     });
 
@@ -353,6 +370,7 @@ describe('SettingsService', () => {
         holyricsPort: null,
         language: 'pt-BR',
         microphone: null,
+        speechEngine: 'vosk' as const,
         voskModelPath: null,
       }),
     ).toThrow(BadRequestException);
@@ -368,6 +386,7 @@ describe('SettingsService', () => {
         holyricsApiToken: '   ',
         language: 'pt-BR',
         microphone: null,
+        speechEngine: 'vosk' as const,
         voskModelPath: null,
       }),
     ).toThrow(BadRequestException);

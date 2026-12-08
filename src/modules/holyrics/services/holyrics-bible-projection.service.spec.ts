@@ -13,6 +13,7 @@ describe('HolyricsBibleProjectionService', () => {
     holyricsApiToken: 'secret-token',
     language: 'pt-BR',
     microphone: null,
+    speechEngine: 'vosk',
     voskModelPath: null,
     speechAutoStart: false,
     updatedAt: '2026-06-20T00:00:00.000Z',

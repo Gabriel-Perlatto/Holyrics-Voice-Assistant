@@ -407,6 +407,11 @@
         : 'Salve host, porta e token antes de validar a conexão local.';
     };
 
+    const updateSpeechEngineFields = () => {
+      document.querySelector('[data-vosk-field]').hidden =
+        form.elements.speechEngine.value !== 'vosk';
+    };
+
     const fillForm = (settings) => {
       form.elements.holyricsConnectionMode.value =
         settings.holyricsConnectionMode ?? 'local';
@@ -433,6 +438,8 @@
       }
 
       form.elements.microphone.value = microphone;
+      form.elements.speechEngine.value = settings.speechEngine ?? 'vosk';
+      updateSpeechEngineFields();
       form.elements.voskModelPath.value = settings.voskModelPath ?? '';
       form.elements.speechAutoStart.checked =
         settings.speechAutoStart ?? false;
@@ -528,6 +535,11 @@
       updateConnectionModeFields();
     });
 
+    form.elements.speechEngine.addEventListener(
+      'change',
+      updateSpeechEngineFields,
+    );
+
     modelPathInput.addEventListener('input', () => {
       modelPathStatus.textContent =
         'Salve as configurações para verificar este caminho.';
@@ -546,6 +558,7 @@
         language: form.elements.language.value,
         voiceActivationWord: form.elements.voiceActivationWord.value.trim(),
         microphone: form.elements.microphone.value,
+        speechEngine: form.elements.speechEngine.value,
         voskModelPath: form.elements.voskModelPath.value,
         speechAutoStart: form.elements.speechAutoStart.checked,
       };

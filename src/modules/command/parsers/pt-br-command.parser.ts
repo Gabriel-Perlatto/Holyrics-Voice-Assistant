@@ -288,7 +288,11 @@ export class PtBrCommandParser {
   private normalize(value: string): string {
     return value
       .toLocaleLowerCase('pt-BR')
-      .replace(/[.:,;_-]+/g, ' ')
+      // "1ª Coríntios" -> "1 coríntios"
+      .replace(/(\d)\s*[ªº°]/g, '$1')
+      // Em "13, 4-7" vale o primeiro versículo do intervalo.
+      .replace(/(\d+[\s:,]+\d+)\s*[-–—]\s*\d+/g, '$1')
+      .replace(/[.:,;!?"'…_–—-]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }

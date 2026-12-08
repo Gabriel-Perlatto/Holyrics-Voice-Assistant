@@ -54,6 +54,7 @@ describe('SpeechService', () => {
         holyricsApiToken: null,
         language: 'pt-BR',
         microphone: 'default',
+        speechEngine: 'vosk',
         voskModelPath: '/models/pt-BR/model',
         speechAutoStart: false,
         updatedAt: '2026-06-20T00:00:00.000Z',
@@ -93,6 +94,7 @@ describe('SpeechService', () => {
 
     expect(provider.initialize).toHaveBeenCalledWith(
       {
+        engine: 'vosk',
         modelPath: '/models/pt-BR/model',
         microphone: 'default',
         language: 'pt-BR',
@@ -109,6 +111,7 @@ describe('SpeechService', () => {
     const { provider, settings, realtime, service } = createService();
     settings.getSettings.mockReturnValue({
       ...settings.getSettings(),
+      speechEngine: 'vosk',
       voskModelPath: null,
     });
 
@@ -265,6 +268,7 @@ describe('SpeechService', () => {
     settings.getSettings.mockReturnValue({
       ...settings.getSettings(),
       microphone: null,
+      speechEngine: 'vosk',
       voskModelPath: null,
     });
 

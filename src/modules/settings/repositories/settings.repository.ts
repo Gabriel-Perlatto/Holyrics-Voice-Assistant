@@ -18,6 +18,7 @@ interface SettingsRow {
   holyrics_api_token: string | null;
   language: string;
   microphone: string | null;
+  speech_engine: string;
   vosk_model_path: string | null;
   speech_auto_start: number;
   voice_activation_word: string | null;
@@ -54,6 +55,7 @@ export class SettingsRepository implements OnModuleDestroy {
             holyrics_api_token,
             language,
             microphone,
+            speech_engine,
             vosk_model_path,
             speech_auto_start,
             voice_activation_word,
@@ -82,6 +84,7 @@ export class SettingsRepository implements OnModuleDestroy {
             holyrics_api_token = @holyricsApiToken,
             language = @language,
             microphone = @microphone,
+            speech_engine = @speechEngine,
             vosk_model_path = @voskModelPath,
             speech_auto_start = @speechAutoStart,
             voice_activation_word = @voiceActivationWord,
@@ -113,6 +116,7 @@ export class SettingsRepository implements OnModuleDestroy {
         holyrics_api_token TEXT,
         language TEXT NOT NULL,
         microphone TEXT,
+        speech_engine TEXT NOT NULL DEFAULT 'vosk',
         vosk_model_path TEXT,
         speech_auto_start INTEGER NOT NULL DEFAULT 0,
         voice_command_mode TEXT NOT NULL DEFAULT 'conservative',
@@ -127,6 +131,7 @@ export class SettingsRepository implements OnModuleDestroy {
     this.migrateSpeechAutoStartColumn();
     this.migrateVoiceCommandModeColumn();
     this.migrateVoiceActivationWordColumn();
+    this.migrateSpeechEngineColumn();
 
     this.database
       .prepare(
@@ -160,6 +165,10 @@ export class SettingsRepository implements OnModuleDestroy {
       holyricsApiToken: row.holyrics_api_token,
       language: row.language,
       microphone: row.microphone,
+      speechEngine:
+        row.speech_engine === 'nemotron' || row.speech_engine === 'whisper'
+          ? row.speech_engine
+          : 'vosk',
       voskModelPath: row.vosk_model_path,
       speechAutoStart: Boolean(row.speech_auto_start),
       voiceActivationWord: row.voice_activation_word,
@@ -235,6 +244,18 @@ export class SettingsRepository implements OnModuleDestroy {
     if (!columns.some(({ name }) => name === 'voice_activation_word')) {
       this.database.exec(
         "ALTER TABLE settings ADD COLUMN voice_activation_word TEXT DEFAULT 'sistema'",
+      );
+    }
+  }
+
+  private migrateSpeechEngineColumn(): void {
+    const columns = this.database
+      .prepare('PRAGMA table_info(settings)')
+      .all() as Array<{ name: string }>;
+
+    if (!columns.some(({ name }) => name === 'speech_engine')) {
+      this.database.exec(
+        "ALTER TABLE settings ADD COLUMN speech_engine TEXT NOT NULL DEFAULT 'vosk'",
       );
     }
   }

@@ -40,6 +40,13 @@ describe('TranscriptionCorrectionService', () => {
     );
   });
 
+  it.each(['salmos 3', 'salmo 23', 'amós 3'])(
+    'não troca o nome do livro em "%s" por palavra-chave',
+    (input) => {
+      expect(service.correct(input)).toBe(input);
+    },
+  );
+
   it('mantém entrada vazia ou não textual', () => {
     expect(service.correct('')).toBe('');
     expect(service.correct(undefined)).toBe('');

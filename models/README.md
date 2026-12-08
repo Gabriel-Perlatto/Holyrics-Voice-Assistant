@@ -45,3 +45,37 @@ Depois selecione o microfone e use os controles de captura em `/settings`.
 Todo conteúdo abaixo de `models/` é ignorado pelo Git, exceto este README e
 arquivos `.gitkeep`. Não force a inclusão de modelos, arquivos compactados ou
 artefatos derivados no repositório.
+
+## Nemotron 3.5 e Whisper turbo
+
+Esses dois motores não usam o campo de caminho: o modelo precisa estar na
+pasta com o nome abaixo, dentro de `models/pt-BR/`. A biblioteca
+`sherpa-onnx-node` é instalada pelo `npm install`.
+
+```bash
+cd models/pt-BR
+```
+
+Nemotron 3.5 (download de 453 MB):
+
+```bash
+curl -LO https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2
+```
+
+```bash
+tar -xjf sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2
+```
+
+Whisper turbo (download de 537 MB) e o detector de voz que ele usa:
+
+```bash
+curl -LO https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2
+```
+
+```bash
+tar -xjf sherpa-onnx-whisper-turbo.tar.bz2
+```
+
+```bash
+curl -L -o sherpa-onnx-whisper-turbo/silero_vad.onnx https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx
+```

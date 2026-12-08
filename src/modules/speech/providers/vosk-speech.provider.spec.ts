@@ -80,6 +80,7 @@ describe('VoskSpeechProvider', () => {
   ) =>
     provider.initialize(
       {
+        engine: 'vosk',
         modelPath,
         microphone: 'default',
         language: 'pt-BR',

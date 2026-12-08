@@ -57,6 +57,10 @@ export class SettingsService {
       'Microfone',
       255,
     );
+    const speechEngine = this.validateSpeechEngine(
+      input.speechEngine,
+      currentSettings.speechEngine ?? 'vosk',
+    );
     const voskModelPath = this.modelPathService.normalize(
       input.voskModelPath,
     );
@@ -78,6 +82,7 @@ export class SettingsService {
       holyricsApiToken,
       language,
       microphone,
+      speechEngine,
       voskModelPath,
       speechAutoStart,
       voiceActivationWord,
@@ -105,6 +110,7 @@ export class SettingsService {
         language: publicSettings.language,
         microphoneConfigured: Boolean(publicSettings.microphone),
         voskModelConfigured: Boolean(publicSettings.voskModelPath),
+        speechEngine: publicSettings.speechEngine,
         speechAutoStart: publicSettings.speechAutoStart,
         voiceActivationWord: publicSettings.voiceActivationWord,
         updatedAt: publicSettings.updatedAt,
@@ -127,6 +133,23 @@ export class SettingsService {
     if (value !== 'local' && value !== 'web') {
       throw new BadRequestException(
         'O modo de conexão do Holyrics deve ser local ou web.',
+      );
+    }
+
+    return value;
+  }
+
+  private validateSpeechEngine(
+    value: unknown,
+    currentValue: Settings['speechEngine'],
+  ): Settings['speechEngine'] {
+    if (value === undefined) {
+      return currentValue;
+    }
+
+    if (value !== 'vosk' && value !== 'nemotron' && value !== 'whisper') {
+      throw new BadRequestException(
+        'O motor de voz deve ser vosk, nemotron ou whisper.',
       );
     }
 

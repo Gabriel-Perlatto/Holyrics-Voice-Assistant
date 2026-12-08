@@ -6,7 +6,7 @@ Holyrics Voice Assistant
 
 ## Status Geral
 
-Fase atual: 10 (System Hardening)
+Fase atual: 10.5 (Motores de Voz Selecionáveis)
 
 ## Fases concluídas
 
@@ -36,6 +36,8 @@ Fase atual: 10 (System Hardening)
   `SpeechService`, logs adicionados a `CommandService`,
   `BibleNavigationService` e `SettingsService`, painel único de status em
   `/settings`
+- Phase 10.5 — Nemotron 3.5 e Whisper turbo como opções ao Vosk (precisão
+  ainda não validada com áudio real)
 
 ## Módulos existentes
 
@@ -58,7 +60,7 @@ Fase atual: 10 (System Hardening)
 - Eventos em tempo real
 - Estrutura de modelos de voz
 - Validação de caminho do modelo
-- Reconhecimento de voz local com Vosk
+- Reconhecimento de voz local com Vosk, Nemotron 3.5 ou Whisper turbo
 - Parser determinístico de comandos bíblicos em `pt-BR`
 - Referências bíblicas estruturadas com aliases existentes
 - Comandos de próximo/anterior versículo e capítulo
@@ -120,6 +122,7 @@ Fase atual: 10 (System Hardening)
 
 ## Limitações atuais
 
+- Nemotron e Whisper ainda não foram avaliados com voz humana em português
 - Sem emissão de `COMMAND_EXECUTED`
 - Sem polling contínuo do Holyrics
 - Sem módulo de louvor
@@ -151,6 +154,6 @@ Modelo Vosk português já configurado localmente.
 
 ## Próxima fase
 
-Phase 11 — Documentation for Open Source
+Validar os motores de voz com áudio real e depois Phase 11 — Documentation for Open Source
 
 Funcionalidades de louvor permanecem adiadas.

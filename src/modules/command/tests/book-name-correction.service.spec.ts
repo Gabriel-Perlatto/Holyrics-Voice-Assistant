@@ -59,6 +59,10 @@ describe('BookNameCorrectionService', () => {
     expect(service.correct('amor 12')).toBe('amos 12');
   });
 
+  it('nunca transforma "vamos" em "Amós", mesmo antes de um número', () => {
+    expect(service.correct('vamos 3')).toBe('vamos 3');
+  });
+
   it('mantém entrada vazia ou não textual', () => {
     expect(service.correct('')).toBe('');
     expect(service.correct(undefined)).toBe('');

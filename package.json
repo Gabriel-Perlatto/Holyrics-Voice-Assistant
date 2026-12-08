@@ -58,6 +58,7 @@
     "testEnvironment": "node"
   },
   "optionalDependencies": {
+    "sherpa-onnx-node": "^2.0.3",
     "vosk": "^0.3.39"
   }
 }

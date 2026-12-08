@@ -1,3 +1,5 @@
+import type { SpeechEngine } from '../../speech/interfaces/speech.interface';
+
 export type HolyricsConnectionMode = 'local' | 'web';
 
 export interface Settings {
@@ -8,6 +10,7 @@ export interface Settings {
   holyricsApiToken: string | null;
   language: string;
   microphone: string | null;
+  speechEngine: SpeechEngine;
   voskModelPath: string | null;
   speechAutoStart: boolean;
   voiceActivationWord: string | null;

@@ -51,6 +51,7 @@ Emitido pelo `SettingsService` após persistência bem-sucedida.
   "language": "pt-BR",
   "microphoneConfigured": false,
   "voskModelConfigured": false,
+  "speechEngine": "vosk",
   "speechAutoStart": false,
   "voiceActivationWord": "sistema",
   "updatedAt": "2026-06-20T00:00:00.000Z"
@@ -133,6 +134,9 @@ Na Phase 9.5, falhas de `ShowVerse` usam
   "microphone": "default"
 }
 ```
+
+O campo `provider` dos eventos de voz pode ser `vosk`, `nemotron` ou
+`whisper`.
 
 ### SPEECH_STOPPED
 

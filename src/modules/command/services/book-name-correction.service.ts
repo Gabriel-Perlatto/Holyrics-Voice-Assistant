@@ -9,6 +9,9 @@ interface TextWord {
 
 const MINIMUM_WORD_LENGTH = 4;
 
+/** Palavras do gatilho de ação que nunca devem virar nome de livro. */
+const NEVER_A_BOOK = new Set(['vamos']);
+
 /**
  * Corrige nomes de livros bíblicos transcritos com pequenos desvios pelo
  * Vosk (ex.: "apocaliste" em vez de "apocalipse").
@@ -66,7 +69,8 @@ export class BookNameCorrectionService {
 
     if (
       normalized.length < MINIMUM_WORD_LENGTH ||
-      this.vocabulary.has(normalized)
+      this.vocabulary.has(normalized) ||
+      NEVER_A_BOOK.has(normalized)
     ) {
       return null;
     }

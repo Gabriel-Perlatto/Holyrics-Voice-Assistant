@@ -256,6 +256,18 @@
               </label>
 
               <label class="field-group">
+                <span>Motor de voz</span>
+                <select name="speechEngine" data-settings-field>
+                  <option value="vosk">Vosk (atual)</option>
+                  <option value="nemotron">Nemotron 3.5 (transcreve enquanto fala)</option>
+                  <option value="whisper">Whisper turbo (transcreve ao fim de cada frase)</option>
+                </select>
+                <small>
+                  Para aplicar a troca, salve, pare a captura e inicie de novo.
+                </small>
+              </label>
+
+              <label class="field-group" data-vosk-field>
                 <span>Caminho do modelo Vosk</span>
                 <input
                   type="text"

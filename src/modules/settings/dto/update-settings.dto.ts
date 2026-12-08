@@ -6,6 +6,7 @@ export interface UpdateSettingsDto {
   holyricsApiToken?: unknown;
   language: unknown;
   microphone: unknown;
+  speechEngine?: unknown;
   voskModelPath: unknown;
   speechAutoStart?: unknown;
   voiceActivationWord?: unknown;

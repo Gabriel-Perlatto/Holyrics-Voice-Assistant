@@ -23,6 +23,7 @@ import {
   type SpeechStatus,
   type SpeechTranscription,
 } from '../interfaces/speech.interface';
+import { SHERPA_MODEL_PATHS } from '../speech-models';
 
 const SAMPLE_RATE = 16_000;
 
@@ -64,7 +65,7 @@ export class SpeechService
 
     if (wasCapturing) {
       this.realtimeService.emit(RealtimeEventType.SPEECH_STOPPED, {
-        provider: 'vosk',
+        provider: this.provider.getStatus().provider,
         reason: 'shutdown',
       });
     }
@@ -78,7 +79,9 @@ export class SpeechService
       !providerStatus.initialized &&
       providerStatus.state !== SpeechState.ERROR
     ) {
-      if (!settings.voskModelPath) {
+      providerStatus.provider = settings.speechEngine;
+
+      if (settings.speechEngine === 'vosk' && !settings.voskModelPath) {
         providerStatus.errorCode =
           SpeechErrorCode.MODEL_NOT_CONFIGURED;
         providerStatus.message =
@@ -108,7 +111,11 @@ export class SpeechService
   async initialize(): Promise<SpeechStatus> {
     const settings = this.settingsService.getSettings();
 
-    if (!settings.voskModelPath) {
+    const engine = settings.speechEngine;
+    const modelPath =
+      engine === 'vosk' ? settings.voskModelPath : SHERPA_MODEL_PATHS[engine];
+
+    if (!modelPath) {
       return this.rejectConfiguration(
         'Configure o caminho do modelo Vosk antes de inicializar.',
       );
@@ -123,7 +130,8 @@ export class SpeechService
     try {
       await this.provider.initialize(
         {
-          modelPath: settings.voskModelPath,
+          engine,
+          modelPath,
           microphone: settings.microphone,
           language: settings.language,
           sampleRate: SAMPLE_RATE,
@@ -154,7 +162,7 @@ export class SpeechService
     try {
       const status = await this.provider.start();
       this.realtimeService.emit(RealtimeEventType.SPEECH_STARTED, {
-        provider: 'vosk',
+        provider: status.provider,
         model: status.modelName ?? basename(status.modelPath ?? ''),
         microphone: status.microphone ?? '',
       });
@@ -175,7 +183,7 @@ export class SpeechService
 
     if (wasActive) {
       this.realtimeService.emit(RealtimeEventType.SPEECH_STOPPED, {
-        provider: 'vosk',
+        provider: this.provider.getStatus().provider,
         reason: 'requested',
       });
     }
@@ -206,7 +214,7 @@ export class SpeechService
 
   private handleProviderError(error: SpeechProviderError): void {
     this.realtimeService.emit(RealtimeEventType.SPEECH_STOPPED, {
-      provider: 'vosk',
+      provider: this.provider.getStatus().provider,
       reason: 'capture-error',
     });
     this.emitSystemError(error.message);

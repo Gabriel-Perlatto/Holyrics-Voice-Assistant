@@ -1,7 +1,10 @@
 import type { SpeechErrorCode } from '../enums/speech-error-code.enum';
 import type { SpeechState } from '../enums/speech-state.enum';
 
+export type SpeechEngine = 'vosk' | 'nemotron' | 'whisper';
+
 export interface SpeechConfiguration {
+  engine: SpeechEngine;
   modelPath: string;
   microphone: string;
   language: string;
@@ -11,7 +14,7 @@ export interface SpeechConfiguration {
 export interface SpeechTranscription {
   text: string;
   final: boolean;
-  provider: 'vosk';
+  provider: SpeechEngine;
   receivedAt: string;
 }
 
@@ -22,7 +25,7 @@ export interface SpeechMicrophone {
 }
 
 export interface SpeechProviderStatus {
-  provider: 'vosk';
+  provider: SpeechEngine;
   state: SpeechState;
   initialized: boolean;
   capturing: boolean;
