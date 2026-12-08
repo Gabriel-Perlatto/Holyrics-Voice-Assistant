@@ -50,11 +50,12 @@ describe('BibleVersionService', () => {
     return { service, context, settings, realtime, projection, showPassage };
   };
 
-  it('lista as versões do Holyrics com o idioma configurado primeiro', async () => {
+  it('lista as versões do Holyrics e mostra só o idioma configurado', async () => {
     const catalog = await create().service.getCatalog();
 
     expect(catalog.source).toBe('holyrics');
-    expect(catalog.items.map(({ id }) => id)).toEqual([
+    expect(catalog.items.map(({ id }) => id)).toEqual(['pt_acf', 'pt_nvi']);
+    expect(catalog.available.map(({ id }) => id)).toEqual([
       'pt_acf',
       'pt_nvi',
       'en_kjv',
@@ -127,6 +128,33 @@ describe('BibleVersionService', () => {
 
     expect(result.delivery).toBe('next-passage');
     expect(projection.project).not.toHaveBeenCalled();
+  });
+
+  it('oferece somente as versões marcadas, inclusive de outro idioma', async () => {
+    const { service, realtime } = create();
+
+    const catalog = await service.setVisible(['en_kjv', 'pt_acf']);
+
+    expect(catalog.items.map(({ id }) => id)).toEqual(['pt_acf', 'en_kjv']);
+    expect(service.current().id).toBe('pt_acf');
+    await expect(service.change('pt_nvi', 'manual')).rejects.toThrow(
+      NotFoundException,
+    );
+    expect(realtime.emit).toHaveBeenCalledWith(
+      RealtimeEventType.BIBLE_VERSIONS_UPDATED,
+      { versionIds: ['pt_acf', 'en_kjv'] },
+    );
+  });
+
+  it('exige ao menos uma versão e o Holyrics conectado', async () => {
+    await expect(create().service.setVisible([])).rejects.toThrow(
+      'Marque ao menos uma versão.',
+    );
+    await expect(
+      create({ list: { ok: false, reason: 'Fora.' } }).service.setVisible([
+        'nvi',
+      ]),
+    ).rejects.toThrow('Conecte o Holyrics');
   });
 
   it('rejeita versão que não existe', async () => {

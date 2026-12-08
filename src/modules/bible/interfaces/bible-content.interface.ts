@@ -15,7 +15,10 @@ export interface BibleVersion {
 
 export interface BibleVersionCatalog {
   source: BibleVersionSource;
+  /** Versões oferecidas no painel e por voz. */
   items: BibleVersion[];
+  /** Tudo o que o Holyrics informou, inclusive as ocultas. */
+  available: BibleVersion[];
   warning: string | null;
 }
 

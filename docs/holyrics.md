@@ -13,7 +13,6 @@ Também está implementada a apresentação de passagens com `ShowVerse`.
 Ainda não estão implementados:
 
 - controles de músicas, playlists ou louvor;
-- polling contínuo;
 - API remota pela internet.
 
 Os fallbacks bíblicos e o comportamento local da tela do pregador permanecem
@@ -148,6 +147,16 @@ Content-Type: application/json
 seleciona a referência na janela bíblica. `SetBibleSettings` não é usado para
 evitar alterar configurações globais do Holyrics.
 
+## Acompanhamento do telão (Phase 10.7)
+
+No modo local, `GetCurrentPresentation` é consultado a cada 1,5 segundo. Quando
+um versículo novo aparece, mesmo escolhido no próprio Holyrics, o `/preacher`
+passa a mostrá-lo e “próximo versículo” parte dele. O identificador tem o formato
+`LLCCCVVV` (ex.: `43003016` é João 3:16), confirmado no Holyrics 2.29.1.
+
+Limitações: o Holyrics não informa o texto nem a versão do versículo exibido
+(`slides` vem vazio), e o modo web não é consultado.
+
 ## Versões da Bíblia (Phase 10.6)
 
 `GetBibleVersionsV2` informa as versões instaladas. O identificador de cada uma
@@ -158,12 +167,16 @@ Sem resposta do Holyrics (não configurado, fora do ar ou sem permissão), o
 sistema usa a lista padrão ACF, ARC, NAA e NVI, envia a abreviação e mostra o
 motivo em `/preacher`.
 
+A API não informa quais versões exigem ativação no Holyrics. Em `/settings`,
+“Versões da Bíblia” define quais aparecem no painel e por voz; sem escolha
+salva, aparecem as do idioma configurado.
+
 Ao trocar a versão, o versículo atual só é reapresentado se
 `GetCurrentPresentation` informar que há um versículo na tela. Assim a troca
 nunca cobre uma música ou outro item.
 
-> Validado apenas com um servidor simulado no formato da documentação. Falta
-> confirmar num Holyrics real que `ShowVerse` aceita o identificador da versão.
+> Em 8 de dezembro de 2026, um Holyrics 2.29.1 (Linux) informou a lista e
+> aceitou `ShowVerse` com o identificador `pt_acf`.
 
 Resultados:
 

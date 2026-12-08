@@ -22,6 +22,7 @@ GET /api/bible/books/:book/chapters
 GET /api/bible/books/:book/chapters/:chapter/verses
 POST /api/bible/selection
 POST /api/bible/version
+PUT /api/bible/versions/visible
 ```
 
 O frontend não importa dados internos do backend.
@@ -44,7 +45,7 @@ suportam cursor, evitando marca persistente após toque em celulares.
 ## Versão da Bíblia
 
 A lista vem do Holyrics (selo “Do Holyrics”) ou, sem resposta dele, da lista
-padrão (selo “Lista padrão”). Tocar numa versão a torna a versão atual para
+padrão (selo “Lista padrão”). Só aparecem as versões marcadas em `/settings`. Tocar numa versão a torna a versão atual para
 todos os dispositivos e para os comandos de voz; a escolha é salva no servidor
 e sobrevive a reinícios. Se houver um versículo na tela, ele é reapresentado na
 nova versão.

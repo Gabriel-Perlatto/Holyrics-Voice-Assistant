@@ -6,6 +6,7 @@ import {
   HttpStatus,
   Param,
   Post,
+  Put,
 } from '@nestjs/common';
 import type {
   BibleBooksResponse,
@@ -32,6 +33,14 @@ export class BibleController {
 
   @Get('versions')
   getVersions(): Promise<BibleVersionsResponse> {
+    return this.bibleService.getVersions();
+  }
+
+  @Put('versions/visible')
+  async setVisibleVersions(
+    @Body() input: { versionIds?: unknown },
+  ): Promise<BibleVersionsResponse> {
+    await this.versionService.setVisible(input?.versionIds);
     return this.bibleService.getVersions();
   }
 

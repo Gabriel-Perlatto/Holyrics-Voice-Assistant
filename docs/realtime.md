@@ -80,7 +80,7 @@ Emitido pelo `BibleService` após uma seleção manual válida e, na Phase 9, pe
 }
 ```
 
-`source` é `manual` ou `voice`. `delivery` é `holyrics`, `local-only` ou
+`source` é `manual`, `voice` ou `holyrics` (escolhido no próprio Holyrics). `delivery` é `holyrics`, `local-only` ou
 `failed`. O evento nunca contém token, host, porta ou mensagem interna do API
 Server.
 
@@ -98,6 +98,10 @@ havia versículo na tela).
   "delivery": "next-passage"
 }
 ```
+
+### BIBLE_VERSIONS_UPDATED
+
+Emitido quando se muda quais versões aparecem: `{ "versionIds": ["pt_acf"] }`.
 
 ### HOLYRICS_CONNECTED
 

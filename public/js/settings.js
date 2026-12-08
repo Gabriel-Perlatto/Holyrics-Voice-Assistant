@@ -703,6 +703,90 @@
     });
   };
 
+  let reloadBibleVersions = async () => {};
+
+  const initializeBibleVersions = async () => {
+    const list = document.querySelector('[data-bible-versions-list]');
+    const state = document.querySelector('[data-bible-versions-state]');
+    const save = document.querySelector('[data-bible-versions-save]');
+    const feedback = document.querySelector('[data-bible-versions-feedback]');
+
+    if (!list || !state || !save || !feedback) {
+      return;
+    }
+
+    const render = (response) => {
+      const visible = new Set(response.items.map(({ id }) => id));
+
+      list.replaceChildren(
+        ...response.available.map((version) => {
+          const label = document.createElement('label');
+          const input = document.createElement('input');
+          const text = document.createElement('span');
+
+          label.className = 'checkbox-field';
+          input.type = 'checkbox';
+          input.value = version.id;
+          input.checked = visible.has(version.id);
+          input.disabled = response.fallback;
+          text.textContent = `${version.abbreviation} · ${version.name}`;
+          label.append(input, text);
+
+          return label;
+        }),
+      );
+      save.disabled = response.fallback;
+      state.textContent = response.fallback ? 'Lista padrão' : 'Do Holyrics';
+      feedback.classList.remove('form-feedback--error');
+      feedback.textContent = response.warning ?? '';
+    };
+
+    const showError = (message) => {
+      feedback.classList.add('form-feedback--error');
+      feedback.textContent = message;
+    };
+
+    reloadBibleVersions = async () => {
+      try {
+        const response = await fetch('/api/bible/versions');
+
+        if (!response.ok) {
+          throw new Error();
+        }
+
+        render(await response.json());
+      } catch {
+        showError('Não foi possível carregar as versões.');
+      }
+    };
+
+    save.addEventListener('click', async () => {
+      const versionIds = [...list.querySelectorAll('input:checked')].map(
+        ({ value }) => value,
+      );
+      const response = await fetch('/api/bible/versions/visible', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ versionIds }),
+      });
+
+      if (!response.ok) {
+        showError(
+          await getErrorMessage(
+            response,
+            'Não foi possível salvar as versões.',
+          ),
+        );
+        return;
+      }
+
+      render(await response.json());
+      feedback.textContent = 'Versões salvas.';
+    });
+
+    await reloadBibleVersions();
+  };
+
   const initializeSpeechPanel = async () => {
     const stateElement = document.querySelector('[data-speech-state]');
     const providerElement = document.querySelector(
@@ -973,6 +1057,10 @@
           }
         }
 
+        if (event.type === 'SETTINGS_UPDATED') {
+          void reloadBibleVersions();
+        }
+
         if (event.type === 'COMMAND_IDENTIFIED') {
           void loadCommandDiagnostics();
         }
@@ -1111,6 +1199,7 @@
   void loadStatus();
   void initializeSettingsForm();
   void initializeSpeechPanel();
+  void initializeBibleVersions();
   void initializeCommandDiagnostics();
   void loadNavigationDiagnostics();
   void loadProjectionDiagnostics();

@@ -34,6 +34,14 @@ export class SettingsService {
     this.settingsRepository.saveBibleVersionId(versionId);
   }
 
+  getBibleVisibleVersionIds(): string[] | null {
+    return this.settingsRepository.findBibleVisibleVersionIds();
+  }
+
+  saveBibleVisibleVersionIds(versionIds: string[]): void {
+    this.settingsRepository.saveBibleVisibleVersionIds(versionIds);
+  }
+
   getPublicSettings(): PublicSettings {
     return this.toPublicSettings(this.getSettings());
   }

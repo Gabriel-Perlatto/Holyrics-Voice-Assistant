@@ -7,6 +7,7 @@ import { BIBLE_CONTENT_PROVIDER } from './interfaces/bible-content-provider.inte
 import { LocalBibleContentProvider } from './providers/local-bible-content.provider';
 import { BibleContextService } from './services/bible-context.service';
 import { BibleNavigationService } from './services/bible-navigation.service';
+import { BibleScreenSyncService } from './services/bible-screen-sync.service';
 import { BibleService } from './services/bible.service';
 import { BibleVersionService } from './services/bible-version.service';
 import { BookAliasService } from './services/book-alias.service';
@@ -25,6 +26,7 @@ import { BookAliasService } from './services/book-alias.service';
     BibleNavigationService,
     BibleService,
     BibleVersionService,
+    BibleScreenSyncService,
   ],
   exports: [
     BibleService,

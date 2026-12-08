@@ -71,13 +71,45 @@ export class BibleVersionService implements OnApplicationBootstrap {
       void this.refresh();
     }
 
-    return this.installed
-      ? { source: 'holyrics', items: this.installed, warning: null }
-      : {
-          source: 'local-fallback',
-          items: this.contentProvider.listVersions(),
-          warning: this.warning,
-        };
+    const available = this.installed ?? this.contentProvider.listVersions();
+
+    return {
+      source: this.installed ? 'holyrics' : 'local-fallback',
+      items: this.selectVisible(available),
+      available,
+      warning: this.installed ? null : this.warning,
+    };
+  }
+
+  /**
+   * Define quais versões aparecem. O Holyrics não informa quais exigem
+   * ativação, então a escolha é de quem opera o sistema.
+   */
+  async setVisible(versionIds: unknown): Promise<BibleVersionCatalog> {
+    const catalog = await this.getCatalog();
+
+    if (catalog.source !== 'holyrics') {
+      throw new BadRequestException(
+        'Conecte o Holyrics para escolher as versões.',
+      );
+    }
+
+    const ids = Array.isArray(versionIds)
+      ? catalog.available
+          .map(({ id }) => id)
+          .filter((id) => versionIds.includes(id))
+      : [];
+
+    if (!ids.length) {
+      throw new BadRequestException('Marque ao menos uma versão.');
+    }
+
+    this.settingsService.saveBibleVisibleVersionIds(ids);
+    this.realtimeService.emit(RealtimeEventType.BIBLE_VERSIONS_UPDATED, {
+      versionIds: ids,
+    });
+
+    return this.peekCatalog();
   }
 
   current(): BibleVersion {
@@ -179,6 +211,27 @@ export class BibleVersionService implements OnApplicationBootstrap {
       items.find(({ id }) => id === versionId) ??
       items.find((item) => item.abbreviation === abbreviation)
     );
+  }
+
+  /** Sem escolha salva, mostra apenas o idioma configurado. */
+  private selectVisible(available: BibleVersion[]): BibleVersion[] {
+    const chosen = this.settingsService.getBibleVisibleVersionIds();
+    let visible = available;
+
+    if (chosen) {
+      // A lista padrão usa outros identificadores: compara pela sigla.
+      const abbreviations = new Set(chosen.map(abbreviationOf));
+      visible = available.filter((version) =>
+        this.installed
+          ? chosen.includes(version.id)
+          : abbreviations.has(version.abbreviation),
+      );
+    } else if (this.installed) {
+      const language = this.settingsService.getSettings().language.slice(0, 2);
+      visible = available.filter(({ id }) => id.startsWith(`${language}_`));
+    }
+
+    return visible.length ? visible : available;
   }
 
   private refresh(): Promise<void> {

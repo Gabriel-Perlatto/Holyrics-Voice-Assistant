@@ -299,6 +299,13 @@ h1 {
   outline-offset: 3px;
 }
 
+.version-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 .form-actions {
   display: grid;
   gap: 0.8rem;
@@ -666,7 +673,7 @@ h1 {
 }
 
 .version-button--active,
-.selection-button--active {
+.selection-button.selection-button--active {
   border-color: var(--focus);
   color: #171000;
   background: var(--focus);

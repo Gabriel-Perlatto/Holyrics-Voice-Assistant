@@ -320,6 +320,35 @@
         </form>
       </section>
 
+      <section class="settings-panel" aria-labelledby="bible-versions-title">
+        <div class="settings-panel__header">
+          <div>
+            <p class="eyebrow">Painel do pregador e voz</p>
+            <h2 id="bible-versions-title">Versões da Bíblia</h2>
+          </div>
+          <span class="status-badge" data-bible-versions-state>Consultando</span>
+        </div>
+
+        <p class="field-group__description">
+          Marque somente as versões que o seu Holyrics abre sem pedir ativação.
+          Ele não informa isso ao sistema.
+        </p>
+
+        <div class="version-checklist" data-bible-versions-list></div>
+
+        <div class="form-actions">
+          <button class="primary-button" type="button" data-bible-versions-save>
+            Salvar versões
+          </button>
+          <p
+            class="form-feedback"
+            role="status"
+            aria-live="polite"
+            data-bible-versions-feedback
+          ></p>
+        </div>
+      </section>
+
       <section class="settings-panel" aria-labelledby="speech-title">
         <div class="settings-panel__header">
           <div>

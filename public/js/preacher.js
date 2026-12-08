@@ -464,7 +464,9 @@
       updateHeader();
       updatePanels('verses');
       showFeedback(
-        payload.delivery === 'holyrics'
+        payload.source === 'holyrics'
+          ? `${book.name} ${payload.chapter}:${payload.verse} está no telão.`
+          : payload.delivery === 'holyrics'
           ? `${book.name} ${payload.chapter}:${payload.verse} enviado ao Holyrics.`
           : payload.delivery === 'failed'
             ? `${book.name} ${payload.chapter}:${payload.verse} atualizado localmente; envio ao Holyrics falhou.`
@@ -523,7 +525,11 @@
           }
         }
 
-        if (event.type === 'SETTINGS_UPDATED' && initialized) {
+        if (
+          (event.type === 'SETTINGS_UPDATED' ||
+            event.type === 'BIBLE_VERSIONS_UPDATED') &&
+          initialized
+        ) {
           void reloadVersions();
         }
 
@@ -555,6 +561,27 @@
     showFeedback(`${state.selectedBook.name}: escolha o capítulo.`);
   });
 
+  /** Ao abrir a tela, mostra a passagem em que o sistema já está. */
+  const showCurrentPassage = async () => {
+    const { context } = await apiGet('/api/bible/navigation/status');
+
+    if (!context.bookId || !context.chapter || !context.verse) {
+      return;
+    }
+
+    await applyBibleChangedEvent({
+      payload: {
+        book: context.bookId,
+        chapter: context.chapter,
+        verse: context.verse,
+        versionId: state.selectedVersion?.id,
+        source: 'holyrics',
+        delivery: 'holyrics',
+      },
+    });
+    showFeedback('Passagem atual carregada.');
+  };
+
   const initialize = async () => {
     try {
       const [versionsResponse, booksResponse] = await Promise.all([
@@ -579,6 +606,8 @@
         const event = pendingBibleEvent;
         pendingBibleEvent = null;
         await applyBibleChangedEvent(event);
+      } else {
+        await showCurrentPassage();
       }
     } catch (error) {
       showFeedback(

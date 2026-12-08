@@ -144,6 +144,33 @@ export class HolyricsBibleProjectionService {
     }
   }
 
+  /**
+   * Identificador (LLCCCVVV) do versículo no telão, `null` se não houver
+   * versículo ou `undefined` se não for possível consultar. É chamado em
+   * intervalos curtos: não registra falhas e não usa a API web.
+   */
+  async getPresentedVerseId(): Promise<string | null | undefined> {
+    const target = this.getTarget(this.settingsService.getSettings());
+
+    if (target.status !== 'ok' || target.target.mode !== 'local') {
+      return undefined;
+    }
+
+    try {
+      const result = await this.holyricsProvider.request<{
+        id?: unknown;
+        type?: unknown;
+      } | null>(target.target, 'GetCurrentPresentation');
+
+      return result.data?.type === 'verse' &&
+        typeof result.data.id === 'string'
+        ? result.data.id
+        : null;
+    } catch {
+      return undefined;
+    }
+  }
+
   private parseVersions(data: unknown): HolyricsBibleVersionItem[] {
     if (!Array.isArray(data)) {
       return [];

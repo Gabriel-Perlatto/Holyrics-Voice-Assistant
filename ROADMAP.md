@@ -1269,8 +1269,24 @@ Tarefas:
 - [x] persistir a versão atual no servidor
 - [x] trocar pelo `/preacher` e por voz
 - [x] reapresentar o versículo somente se houver um na tela
+- [x] escolher em `/settings` quais versões aparecem
 - [ ] confirmar no Holyrics da igreja a lista e a troca de versão
 - [ ] validar os comandos de versão com voz humana
+
+---
+
+# Phase 10.7 - Acompanhar o Telão
+
+Objetivo:
+
+Mostrar no `/preacher` o versículo que está no telão, qualquer que seja a origem.
+
+Tarefas:
+
+- [x] consultar o versículo apresentado (modo local)
+- [x] atualizar `/preacher` e o contexto de "próximo versículo"
+- [ ] mostrar o texto no celular (a API não entrega; avaliar a tela de retorno
+  do Holyrics)
 
 ---
 

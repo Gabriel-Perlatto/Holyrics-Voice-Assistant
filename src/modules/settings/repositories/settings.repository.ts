@@ -116,6 +116,23 @@ export class SettingsRepository implements OnModuleDestroy {
       .run(versionId);
   }
 
+  /** `null` enquanto ninguém escolheu quais versões mostrar. */
+  findBibleVisibleVersionIds(): string[] | null {
+    const row = this.database
+      .prepare('SELECT bible_visible_versions FROM settings WHERE id = 1')
+      .get() as { bible_visible_versions: string | null };
+
+    return row.bible_visible_versions
+      ? (JSON.parse(row.bible_visible_versions) as string[])
+      : null;
+  }
+
+  saveBibleVisibleVersionIds(versionIds: string[]): void {
+    this.database
+      .prepare('UPDATE settings SET bible_visible_versions = ? WHERE id = 1')
+      .run(JSON.stringify(versionIds));
+  }
+
   onModuleDestroy(): void {
     this.database.close();
   }
@@ -137,6 +154,7 @@ export class SettingsRepository implements OnModuleDestroy {
         voice_command_mode TEXT NOT NULL DEFAULT 'conservative',
         voice_activation_word TEXT DEFAULT 'sistema',
         bible_version_id TEXT,
+        bible_visible_versions TEXT,
         updated_at TEXT NOT NULL
       );
     `);
@@ -149,6 +167,7 @@ export class SettingsRepository implements OnModuleDestroy {
     this.migrateVoiceActivationWordColumn();
     this.migrateSpeechEngineColumn();
     this.migrateBibleVersionColumn();
+    this.migrateBibleVisibleVersionsColumn();
 
     this.database
       .prepare(
@@ -285,6 +304,18 @@ export class SettingsRepository implements OnModuleDestroy {
     if (!columns.some(({ name }) => name === 'bible_version_id')) {
       this.database.exec(
         'ALTER TABLE settings ADD COLUMN bible_version_id TEXT',
+      );
+    }
+  }
+
+  private migrateBibleVisibleVersionsColumn(): void {
+    const columns = this.database
+      .prepare('PRAGMA table_info(settings)')
+      .all() as Array<{ name: string }>;
+
+    if (!columns.some(({ name }) => name === 'bible_visible_versions')) {
+      this.database.exec(
+        'ALTER TABLE settings ADD COLUMN bible_visible_versions TEXT',
       );
     }
   }

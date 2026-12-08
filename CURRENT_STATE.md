@@ -6,7 +6,7 @@ Holyrics Voice Assistant
 
 ## Status Geral
 
-Fase atual: 10.6 (Versões da Bíblia)
+Fase atual: 10.7 (Acompanhar o Telão)
 
 ## Fases concluídas
 
@@ -39,7 +39,8 @@ Fase atual: 10.6 (Versões da Bíblia)
 - Phase 10.5 — Nemotron 3.5 e Whisper turbo como opções ao Vosk (precisão
   ainda não validada com áudio real)
 - Phase 10.6 — Versões da Bíblia vindas do Holyrics, com troca por toque ou
-  voz (ainda não validada num Holyrics real)
+  voz; lista confirmada no Holyrics 2.29.1
+- Phase 10.7 — O `/preacher` acompanha o versículo que está no telão
 
 ## Módulos existentes
 

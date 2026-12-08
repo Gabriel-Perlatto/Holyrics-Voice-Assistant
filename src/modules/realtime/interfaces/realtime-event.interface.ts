@@ -23,7 +23,8 @@ export interface BibleChangedPayload {
   verse: number;
   version: string;
   versionId: string;
-  source: 'voice' | 'manual';
+  /** `holyrics`: escolhido no próprio Holyrics. */
+  source: 'voice' | 'manual' | 'holyrics';
   delivery: 'holyrics' | 'local-only' | 'failed';
   deliveredToHolyrics: boolean;
 }
@@ -33,6 +34,10 @@ export interface BibleVersionChangedPayload {
   version: string;
   source: 'voice' | 'manual';
   delivery: 'holyrics' | 'local-only' | 'failed' | 'next-passage';
+}
+
+export interface BibleVersionsUpdatedPayload {
+  versionIds: string[];
 }
 
 export interface SettingsUpdatedPayload {
@@ -77,6 +82,7 @@ export interface RealtimeEventPayloadMap {
   [RealtimeEventType.HOLYRICS_DISCONNECTED]: HolyricsDisconnectedPayload;
   [RealtimeEventType.BIBLE_CHANGED]: BibleChangedPayload;
   [RealtimeEventType.BIBLE_VERSION_CHANGED]: BibleVersionChangedPayload;
+  [RealtimeEventType.BIBLE_VERSIONS_UPDATED]: BibleVersionsUpdatedPayload;
   [RealtimeEventType.SETTINGS_UPDATED]: SettingsUpdatedPayload;
   [RealtimeEventType.SYSTEM_ERROR]: SystemErrorPayload;
   [RealtimeEventType.TRANSCRIPTION_RECEIVED]: TranscriptionReceivedPayload;
